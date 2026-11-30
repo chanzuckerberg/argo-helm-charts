@@ -854,7 +854,7 @@ entries:
     name: stack
     type: application
     urls:
-    - https://raw.githubusercontent.com/chanzuckerberg/argo-helm-charts/artifacts/stack-2.70.0-ccie.7851.3.tgz
+    - https://raw.githubusercontent.com/chanzuckerberg/argo-helm-charts/dd7f07ed978156dfebd5769912d40b9fb6415a82/stack-2.70.0-ccie.7851.3.tgz
     version: 2.70.0-ccie.7851.3
   - apiVersion: v2
     appVersion: 1.16.0
