@@ -1,8 +1,11 @@
 {{- $global := . -}}
 {{- range $name, $workload := ((.Values.agents | default dict).workloads | default dict) }}
 {{- $profile := required (printf "agents.workloads.%s.profile is required" $name) $workload.profile }}
-{{- $spec := dict "profileRef" (dict "name" $profile) }}
-{{- range $field := list "harness" "model" "suspended" "timeout" "purpose" "schedule" }}
+{{- if and (hasKey $workload "timeout") (ne $workload.timeout "indefinite") }}
+{{- fail (printf "agents.workloads.%s.timeout must be indefinite for GitOps workloads" $name) }}
+{{- end }}
+{{- $spec := dict "profileRef" (dict "name" $profile) "timeout" "indefinite" }}
+{{- range $field := list "harness" "model" "suspended" "purpose" "schedule" }}
 {{- if hasKey $workload $field }}
 {{- $_ := set $spec $field (get $workload $field) }}
 {{- end }}

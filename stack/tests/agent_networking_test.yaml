@@ -15,7 +15,6 @@ tests:
             harness: custom-agent-code
             image:
               repository: example.com/agents/api
-            timeout: 8h
             service:
               port: 80
               targetPort: 8080
@@ -99,7 +98,6 @@ tests:
             profile: claude-profile
             harness: claude-code
             model: claude-sonnet-5-5
-            timeout: 8h
             service:
               port: 80
               targetPort: 8080
