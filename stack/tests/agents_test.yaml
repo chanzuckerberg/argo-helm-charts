@@ -96,7 +96,6 @@ tests:
               tag: sha-123
             command:
               - /app/worker
-            timeout: 8h
             env:
               - name: SHARED_VALUE
                 value: workload
@@ -111,6 +110,9 @@ tests:
       - equal:
           path: spec.profileRef.name
           value: batch-profile
+      - equal:
+          path: spec.timeout
+          value: indefinite
       - equal:
           path: spec.image
           value: example.com/agents/batch-worker
@@ -149,3 +151,18 @@ tests:
                 optional: true
             - secretRef:
                 name: explicit-secret
+
+  - it: rejects a finite GitOps workload timeout
+    template: agents.yaml
+    set:
+      agents:
+        workloads:
+          expiring-worker:
+            profile: batch-profile
+            harness: custom-agent-code
+            image:
+              repository: example.com/agents/expiring-worker
+            timeout: 8h
+    asserts:
+      - failedTemplate:
+          errorMessage: agents.workloads.expiring-worker.timeout must be indefinite for GitOps workloads
