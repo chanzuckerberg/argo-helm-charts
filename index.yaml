@@ -844,48 +844,6 @@ entries:
   stack:
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-11-30T14:19:45.886914-08:00"
-    dependencies:
-    - name: argus-config
-      repository: https://chanzuckerberg.github.io/argo-helm-charts
-      version: 1.8.0
-    description: A Helm chart for Argus Stack
-    digest: 6a0a093ebf6af961ffb3ea744d9a1e031a3054df0b057d39a956a0e5a529f864
-    name: stack
-    type: application
-    urls:
-    - https://raw.githubusercontent.com/chanzuckerberg/argo-helm-charts/dd7f07ed978156dfebd5769912d40b9fb6415a82/stack-2.70.0-ccie.7851.3.tgz
-    version: 2.70.0-ccie.7851.3
-  - apiVersion: v2
-    appVersion: 1.16.0
-    created: "2026-11-30T14:19:45.882861-08:00"
-    dependencies:
-    - name: argus-config
-      repository: https://chanzuckerberg.github.io/argo-helm-charts
-      version: 1.8.0
-    description: A Helm chart for Argus Stack
-    digest: 7417fcd049ef84679c4cc5a6a3689c18a605ad2200fc8e09cb09e467ceff31cf
-    name: stack
-    type: application
-    urls:
-    - https://raw.githubusercontent.com/chanzuckerberg/argo-helm-charts/artifacts/stack-2.70.0-ccie.7851.2.tgz
-    version: 2.70.0-ccie.7851.2
-  - apiVersion: v2
-    appVersion: 1.16.0
-    created: "2026-11-30T14:19:45.8785-08:00"
-    dependencies:
-    - name: argus-config
-      repository: https://chanzuckerberg.github.io/argo-helm-charts
-      version: 1.8.0
-    description: A Helm chart for Argus Stack
-    digest: 018c13c54ccb45c42bb7823f29b801d06ade4617208faaf038d03dfe7fd2ac09
-    name: stack
-    type: application
-    urls:
-    - https://raw.githubusercontent.com/chanzuckerberg/argo-helm-charts/artifacts/stack-2.70.0-ccie.7851.1.tgz
-    version: 2.70.0-ccie.7851.1
-  - apiVersion: v2
-    appVersion: 1.16.0
     created: "2026-11-30T14:19:45.873112-08:00"
     dependencies:
     - name: argus-config

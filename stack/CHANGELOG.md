@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.70.0](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.69.0...stack-v2.70.0) (2026-12-07)
+
+
+### Features
+
+* **stack:** add GitOps Agent resources and networking ([#644](https://github.com/chanzuckerberg/argo-helm-charts/issues/644)) ([0da1adc](https://github.com/chanzuckerberg/argo-helm-charts/commit/0da1adc8009685cc500b43c59d99723c026c4d85))
+
 ## [2.69.0](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.68.2...stack-v2.69.0) (2026-11-20)
 
 
