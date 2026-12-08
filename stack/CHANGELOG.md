@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.70.1](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.70.0...stack-v2.70.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **stack:** resolve vanity ListenerSet ownership under fullnameOverride ([#662](https://github.com/chanzuckerberg/argo-helm-charts/issues/662)) ([53f01bb](https://github.com/chanzuckerberg/argo-helm-charts/commit/53f01bbb7dc4189299d99b68914f5d9d86dedaab))
+
 ## [2.70.0](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.69.0...stack-v2.70.0) (2026-12-07)
 
 
