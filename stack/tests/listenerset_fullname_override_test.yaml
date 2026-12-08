@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
-suite: test vanity ListenerSet ownership under fullnameOverride
+suite: test vanity ListenerSet ownership under fullnameOverride and nameOverride
 templates:
 - listenerset.yaml
 - httproute.yaml
+- gateway-oidc.yaml
 tests:
 - it: should render the rule ListenerSet when global.fullnameOverride renames the service
   template: listenerset.yaml
@@ -90,3 +91,230 @@ tests:
   - equal:
       path: metadata.name
       value: kong-gateway-vanity
+
+- it: should render the rule ListenerSet when global.nameOverride renames the stack
+  template: listenerset.yaml
+  set:
+    global:
+      nameOverride: web
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: pet.dev-biohub.dev.czi.team
+    services:
+      gateway:
+        gateway:
+          paths:
+          - path: /
+            pathType: Prefix
+          rules:
+          - host: api.example.org
+            vanity:
+              enabled: true
+  asserts:
+  - hasDocuments:
+      count: 1
+  - equal:
+      path: metadata.name
+      value: release-name-web-gateway-vanity-rule-0
+
+- it: should point the rule HTTPRoute at the nameOverride ListenerSet
+  template: httproute.yaml
+  set:
+    global:
+      nameOverride: web
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: pet.dev-biohub.dev.czi.team
+    services:
+      gateway:
+        gateway:
+          paths:
+          - path: /
+            pathType: Prefix
+          rules:
+          - host: api.example.org
+            vanity:
+              enabled: true
+  asserts:
+  - documentSelector:
+      path: metadata.name
+      value: release-name-web-gateway-rule-0
+    equal:
+      path: spec.parentRefs[0].name
+      value: release-name-web-gateway-vanity-rule-0
+
+- it: should render the rule ListenerSet when a service sets its own fullnameOverride
+  template: listenerset.yaml
+  set:
+    global:
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: pet.dev-biohub.dev.czi.team
+    services:
+      gateway:
+        fullnameOverride: kong
+        gateway:
+          paths:
+          - path: /
+            pathType: Prefix
+          rules:
+          - host: api.example.org
+            vanity:
+              enabled: true
+  asserts:
+  - hasDocuments:
+      count: 1
+  - equal:
+      path: metadata.name
+      value: kong-gateway-vanity-rule-0
+
+- it: should point the OIDC HTTPRoute at the renamed service ListenerSet
+  template: gateway-oidc.yaml
+  set:
+    global:
+      fullnameOverride: kong
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: api.example.org
+        securityPolicy: oidc-protected-default
+        paths:
+        - path: /
+          pathType: Prefix
+        vanity:
+          enabled: true
+      securityPolicies:
+        oidc-protected-default:
+          oidc:
+            clientID: my-client-id
+            provider:
+              issuer: https://auth.example.com
+    services:
+      gateway: {}
+  asserts:
+  - hasDocuments:
+      count: 1
+  - equal:
+      path: metadata.name
+      value: kong-gateway
+  - equal:
+      path: spec.parentRefs[0].kind
+      value: ListenerSet
+  - equal:
+      path: spec.parentRefs[0].name
+      value: kong-gateway-vanity
+
+- it: should render one ListenerSet when renamed services share a vanity host
+  template: listenerset.yaml
+  set:
+    global:
+      fullnameOverride: kong
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: pet.dev-biohub.dev.czi.team
+    services:
+      client:
+        gateway:
+          paths:
+          - path: /
+            pathType: Prefix
+          rules:
+          - host: shared.apps.czbiohub.org
+            vanity:
+              enabled: true
+      server:
+        gateway:
+          paths:
+          - path: /api/
+            pathType: Prefix
+          rules:
+          - host: shared.apps.czbiohub.org
+            vanity:
+              enabled: true
+  asserts:
+  - hasDocuments:
+      count: 1
+  - equal:
+      path: metadata.name
+      value: kong-client-vanity-rule-0
+
+- it: should point both renamed rule HTTPRoutes at the one shared ListenerSet
+  template: httproute.yaml
+  set:
+    global:
+      fullnameOverride: kong
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: pet.dev-biohub.dev.czi.team
+    services:
+      client:
+        gateway:
+          paths:
+          - path: /
+            pathType: Prefix
+          rules:
+          - host: shared.apps.czbiohub.org
+            vanity:
+              enabled: true
+      server:
+        gateway:
+          paths:
+          - path: /api/
+            pathType: Prefix
+          rules:
+          - host: shared.apps.czbiohub.org
+            vanity:
+              enabled: true
+  asserts:
+  - hasDocuments:
+      count: 4
+  - documentSelector:
+      path: metadata.name
+      value: kong-client-rule-0
+    equal:
+      path: spec.parentRefs[0].name
+      value: kong-client-vanity-rule-0
+  - documentSelector:
+      path: metadata.name
+      value: kong-server-rule-0
+    equal:
+      path: spec.parentRefs[0].name
+      value: kong-client-vanity-rule-0
+
+- it: should keep the default name and parentRef when nothing is overridden
+  template: httproute.yaml
+  set:
+    global:
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: pet.dev-biohub.dev.czi.team
+    services:
+      gateway:
+        gateway:
+          paths:
+          - path: /
+            pathType: Prefix
+          rules:
+          - host: api.example.org
+            vanity:
+              enabled: true
+  asserts:
+  - documentSelector:
+      path: metadata.name
+      value: release-name-stack-gateway-rule-0
+    equal:
+      path: spec.parentRefs[0].name
+      value: release-name-stack-gateway-vanity-rule-0
