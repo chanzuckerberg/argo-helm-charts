@@ -123,7 +123,9 @@ and the HTTPRoute parentRef, so keep it in one place.
 {{/*
 Owning vanity ListenerSet for a hostname. A hostname may be declared once per
 Gateway, so the first service to declare it owns the object and the others
-parentRef it. Input: dict "root" $global "hostname" <string>.
+parentRef it. The per-service Values are built the way listenerset.yaml builds
+them, so fullnameOverride and nameOverride resolve to the same name here.
+Input: dict "root" $global "hostname" <string>.
 */}}
 {{- define "stack.canonicalVanityListenerSet" -}}
 {{- $root := .root -}}
@@ -134,7 +136,10 @@ parentRef it. Input: dict "root" $global "hostname" <string>.
   {{- $g := mergeOverwrite (deepCopy (($root.Values.global).gateway | default dict)) ((get $sv "gateway") | default dict) -}}
   {{- $off := and (hasKey $g "enabled") (eq ($g.enabled | toString) "false") -}}
   {{- if not $off -}}
-    {{- $ctx := dict "Chart" $root.Chart "Release" $root.Release "Values" (dict "name" $sname) -}}
+    {{- $cv := fromYaml (($root.Values.global | default dict) | toYaml) -}}
+    {{- $_ := set $cv "name" $sname -}}
+    {{- $cv = mergeOverwrite $cv (deepCopy $sv) -}}
+    {{- $ctx := dict "Chart" $root.Chart "Release" $root.Release "Values" $cv -}}
     {{- $base := include "service.vanityListenerSetName" $ctx -}}
     {{- if and (eq $found "") ($g.vanity).enabled (eq ((($g.vanity).hostname) | default $g.host) $want) -}}
       {{- $found = $base -}}

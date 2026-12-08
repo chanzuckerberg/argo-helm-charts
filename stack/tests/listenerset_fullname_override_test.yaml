@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: test vanity ListenerSet ownership under fullnameOverride
+templates:
+- listenerset.yaml
+- httproute.yaml
+tests:
+- it: should render the rule ListenerSet when global.fullnameOverride renames the service
+  template: listenerset.yaml
+  set:
+    global:
+      fullnameOverride: kong
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: pet.dev-biohub.dev.czi.team
+    services:
+      gateway:
+        gateway:
+          paths:
+          - path: /
+            pathType: Prefix
+          rules:
+          - host: api.example.org
+            vanity:
+              enabled: true
+  asserts:
+  - hasDocuments:
+      count: 1
+  - equal:
+      path: metadata.name
+      value: kong-gateway-vanity-rule-0
+  - equal:
+      path: spec.listeners[0].hostname
+      value: api.example.org
+  - equal:
+      path: spec.listeners[0].tls.certificateRefs[0].name
+      value: kong-gateway-vanity-rule-0-tls
+
+- it: should point the rule HTTPRoute at that same ListenerSet
+  template: httproute.yaml
+  set:
+    global:
+      fullnameOverride: kong
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: pet.dev-biohub.dev.czi.team
+    services:
+      gateway:
+        gateway:
+          paths:
+          - path: /
+            pathType: Prefix
+          rules:
+          - host: api.example.org
+            vanity:
+              enabled: true
+  asserts:
+  - documentSelector:
+      path: metadata.name
+      value: kong-gateway-rule-0
+    equal:
+      path: spec.parentRefs[0].name
+      value: kong-gateway-vanity-rule-0
+
+- it: should render the service ListenerSet when global.fullnameOverride renames the service
+  template: listenerset.yaml
+  set:
+    global:
+      fullnameOverride: kong
+      ingress:
+        enabled: false
+      gateway:
+        enabled: true
+        host: pet.dev-biohub.dev.czi.team
+    services:
+      gateway:
+        gateway:
+          host: api.example.org
+          vanity:
+            enabled: true
+          paths:
+          - path: /
+            pathType: Prefix
+  asserts:
+  - hasDocuments:
+      count: 1
+  - equal:
+      path: metadata.name
+      value: kong-gateway-vanity
