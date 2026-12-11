@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.71.0](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.70.1...stack-v2.71.0) (2026-12-11)
+
+
+### Features
+
+* **stack:** support named HTTPRoute path rules ([#664](https://github.com/chanzuckerberg/argo-helm-charts/issues/664)) ([f978fff](https://github.com/chanzuckerberg/argo-helm-charts/commit/f978fffb74aeb57fcec2e378f5909ec8a30da4af))
+
 ## [2.70.1](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.70.0...stack-v2.70.1) (2026-12-08)
 
 
