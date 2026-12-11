@@ -108,6 +108,12 @@ spec:
         - path:
             type: {{ include "gateway.pathMatchType" .pathType }}
             value: {{ .path }}
+          {{- with .method }}
+          method: {{ . | quote }}
+          {{- end }}
+      {{- with .ruleName }}
+      name: {{ . | quote }}
+      {{- end }}
       backendRefs:
         {{- include "service.backend.refs" $service | nindent 8 }}
           {{- if .weight }}
@@ -183,6 +189,12 @@ spec:
         - path:
             type: {{ include "gateway.pathMatchType" .pathType }}
             value: {{ .path }}
+          {{- with .method }}
+          method: {{ . | quote }}
+          {{- end }}
+      {{- with .ruleName }}
+      name: {{ . | quote }}
+      {{- end }}
       backendRefs:
         {{- include "service.backend.refs" $service | nindent 8 }}
           {{- if .weight }}

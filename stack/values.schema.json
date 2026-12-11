@@ -434,12 +434,20 @@
               "items": {
                 "type": "object",
                 "properties": {
+                  "method": {
+                    "description": "Optional HTTP method match such as POST. Applies to routes without gateway OIDC",
+                    "type": "string"
+                  },
                   "path": {
                     "description": "HTTPRoute path",
                     "type": "string"
                   },
                   "pathType": {
                     "description": "HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix",
+                    "type": "string"
+                  },
+                  "ruleName": {
+                    "description": "Optional HTTPRoute rule name for targeting the rule from a policy. Applies to routes without gateway OIDC",
                     "type": "string"
                   }
                 }
