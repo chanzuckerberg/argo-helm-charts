@@ -1198,10 +1198,21 @@ Must be one of:
 
 | Property                                                       | Pattern | Type   | Deprecated | Definition | Title/Description                                                                                                                                                                                                                    |
 | -------------------------------------------------------------- | ------- | ------ | ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| - [method](#cronJobs_pattern1_gateway_paths_items_method )     | No      | string | No         | -          | Optional HTTP method match such as POST. Applies to routes without gateway OIDC                                                                                                                                                      |
 | - [path](#cronJobs_pattern1_gateway_paths_items_path )         | No      | string | No         | -          | HTTPRoute path                                                                                                                                                                                                                       |
 | - [pathType](#cronJobs_pattern1_gateway_paths_items_pathType ) | No      | string | No         | -          | HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix |
+| - [ruleName](#cronJobs_pattern1_gateway_paths_items_ruleName ) | No      | string | No         | -          | Optional HTTPRoute rule name for targeting the rule from a policy. Applies to routes without gateway OIDC                                                                                                                            |
 
-###### <a name="cronJobs_pattern1_gateway_paths_items_path"></a>3.1.16.14.1.1. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > path`
+###### <a name="cronJobs_pattern1_gateway_paths_items_method"></a>3.1.16.14.1.1. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > method`
+
+|              |          |
+| ------------ | -------- |
+| **Type**     | `string` |
+| **Required** | No       |
+
+**Description:** Optional HTTP method match such as POST. Applies to routes without gateway OIDC
+
+###### <a name="cronJobs_pattern1_gateway_paths_items_path"></a>3.1.16.14.1.2. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > path`
 
 |              |          |
 | ------------ | -------- |
@@ -1210,7 +1221,7 @@ Must be one of:
 
 **Description:** HTTPRoute path
 
-###### <a name="cronJobs_pattern1_gateway_paths_items_pathType"></a>3.1.16.14.1.2. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > pathType`
+###### <a name="cronJobs_pattern1_gateway_paths_items_pathType"></a>3.1.16.14.1.3. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > pathType`
 
 |              |          |
 | ------------ | -------- |
@@ -1218,6 +1229,15 @@ Must be one of:
 | **Required** | No       |
 
 **Description:** HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix
+
+###### <a name="cronJobs_pattern1_gateway_paths_items_ruleName"></a>3.1.16.14.1.4. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > ruleName`
+
+|              |          |
+| ------------ | -------- |
+| **Type**     | `string` |
+| **Required** | No       |
+
+**Description:** Optional HTTPRoute rule name for targeting the rule from a policy. Applies to routes without gateway OIDC
 
 ##### <a name="cronJobs_pattern1_gateway_rateLimit"></a>3.1.16.15. Property `stack > cronJobs > ^.*$ > gateway > rateLimit`
 
@@ -6134,10 +6154,21 @@ Must be one of:
 
 | Property                                            | Pattern | Type   | Deprecated | Definition | Title/Description                                                                                                                                                                                                                    |
 | --------------------------------------------------- | ------- | ------ | ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| - [method](#global_gateway_paths_items_method )     | No      | string | No         | -          | Optional HTTP method match such as POST. Applies to routes without gateway OIDC                                                                                                                                                      |
 | - [path](#global_gateway_paths_items_path )         | No      | string | No         | -          | HTTPRoute path                                                                                                                                                                                                                       |
 | - [pathType](#global_gateway_paths_items_pathType ) | No      | string | No         | -          | HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix |
+| - [ruleName](#global_gateway_paths_items_ruleName ) | No      | string | No         | -          | Optional HTTPRoute rule name for targeting the rule from a policy. Applies to routes without gateway OIDC                                                                                                                            |
 
-###### <a name="global_gateway_paths_items_path"></a>4.16.14.1.1. Property `stack > global > gateway > paths > paths items > path`
+###### <a name="global_gateway_paths_items_method"></a>4.16.14.1.1. Property `stack > global > gateway > paths > paths items > method`
+
+|              |          |
+| ------------ | -------- |
+| **Type**     | `string` |
+| **Required** | No       |
+
+**Description:** Optional HTTP method match such as POST. Applies to routes without gateway OIDC
+
+###### <a name="global_gateway_paths_items_path"></a>4.16.14.1.2. Property `stack > global > gateway > paths > paths items > path`
 
 |              |          |
 | ------------ | -------- |
@@ -6146,7 +6177,7 @@ Must be one of:
 
 **Description:** HTTPRoute path
 
-###### <a name="global_gateway_paths_items_pathType"></a>4.16.14.1.2. Property `stack > global > gateway > paths > paths items > pathType`
+###### <a name="global_gateway_paths_items_pathType"></a>4.16.14.1.3. Property `stack > global > gateway > paths > paths items > pathType`
 
 |              |          |
 | ------------ | -------- |
@@ -6154,6 +6185,15 @@ Must be one of:
 | **Required** | No       |
 
 **Description:** HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix
+
+###### <a name="global_gateway_paths_items_ruleName"></a>4.16.14.1.4. Property `stack > global > gateway > paths > paths items > ruleName`
+
+|              |          |
+| ------------ | -------- |
+| **Type**     | `string` |
+| **Required** | No       |
+
+**Description:** Optional HTTPRoute rule name for targeting the rule from a policy. Applies to routes without gateway OIDC
 
 #### <a name="global_gateway_rateLimit"></a>4.16.15. Property `stack > global > gateway > rateLimit`
 
@@ -11088,10 +11128,21 @@ Must be one of:
 
 | Property                                                       | Pattern | Type   | Deprecated | Definition | Title/Description                                                                                                                                                                                                                    |
 | -------------------------------------------------------------- | ------- | ------ | ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| - [method](#cronJobs_pattern1_gateway_paths_items_method )     | No      | string | No         | -          | Optional HTTP method match such as POST. Applies to routes without gateway OIDC                                                                                                                                                      |
 | - [path](#cronJobs_pattern1_gateway_paths_items_path )         | No      | string | No         | -          | HTTPRoute path                                                                                                                                                                                                                       |
 | - [pathType](#cronJobs_pattern1_gateway_paths_items_pathType ) | No      | string | No         | -          | HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix |
+| - [ruleName](#cronJobs_pattern1_gateway_paths_items_ruleName ) | No      | string | No         | -          | Optional HTTPRoute rule name for targeting the rule from a policy. Applies to routes without gateway OIDC                                                                                                                            |
 
-###### <a name="cronJobs_pattern1_gateway_paths_items_path"></a>5.1.16.14.1.1. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > path`
+###### <a name="cronJobs_pattern1_gateway_paths_items_method"></a>5.1.16.14.1.1. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > method`
+
+|              |          |
+| ------------ | -------- |
+| **Type**     | `string` |
+| **Required** | No       |
+
+**Description:** Optional HTTP method match such as POST. Applies to routes without gateway OIDC
+
+###### <a name="cronJobs_pattern1_gateway_paths_items_path"></a>5.1.16.14.1.2. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > path`
 
 |              |          |
 | ------------ | -------- |
@@ -11100,7 +11151,7 @@ Must be one of:
 
 **Description:** HTTPRoute path
 
-###### <a name="cronJobs_pattern1_gateway_paths_items_pathType"></a>5.1.16.14.1.2. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > pathType`
+###### <a name="cronJobs_pattern1_gateway_paths_items_pathType"></a>5.1.16.14.1.3. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > pathType`
 
 |              |          |
 | ------------ | -------- |
@@ -11108,6 +11159,15 @@ Must be one of:
 | **Required** | No       |
 
 **Description:** HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix
+
+###### <a name="cronJobs_pattern1_gateway_paths_items_ruleName"></a>5.1.16.14.1.4. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > ruleName`
+
+|              |          |
+| ------------ | -------- |
+| **Type**     | `string` |
+| **Required** | No       |
+
+**Description:** Optional HTTPRoute rule name for targeting the rule from a policy. Applies to routes without gateway OIDC
 
 ##### <a name="cronJobs_pattern1_gateway_rateLimit"></a>5.1.16.15. Property `stack > cronJobs > ^.*$ > gateway > rateLimit`
 
@@ -16506,10 +16566,21 @@ Must be one of:
 
 | Property                                                       | Pattern | Type   | Deprecated | Definition | Title/Description                                                                                                                                                                                                                    |
 | -------------------------------------------------------------- | ------- | ------ | ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| - [method](#cronJobs_pattern1_gateway_paths_items_method )     | No      | string | No         | -          | Optional HTTP method match such as POST. Applies to routes without gateway OIDC                                                                                                                                                      |
 | - [path](#cronJobs_pattern1_gateway_paths_items_path )         | No      | string | No         | -          | HTTPRoute path                                                                                                                                                                                                                       |
 | - [pathType](#cronJobs_pattern1_gateway_paths_items_pathType ) | No      | string | No         | -          | HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix |
+| - [ruleName](#cronJobs_pattern1_gateway_paths_items_ruleName ) | No      | string | No         | -          | Optional HTTPRoute rule name for targeting the rule from a policy. Applies to routes without gateway OIDC                                                                                                                            |
 
-###### <a name="cronJobs_pattern1_gateway_paths_items_path"></a>8.1.16.14.1.1. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > path`
+###### <a name="cronJobs_pattern1_gateway_paths_items_method"></a>8.1.16.14.1.1. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > method`
+
+|              |          |
+| ------------ | -------- |
+| **Type**     | `string` |
+| **Required** | No       |
+
+**Description:** Optional HTTP method match such as POST. Applies to routes without gateway OIDC
+
+###### <a name="cronJobs_pattern1_gateway_paths_items_path"></a>8.1.16.14.1.2. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > path`
 
 |              |          |
 | ------------ | -------- |
@@ -16518,7 +16589,7 @@ Must be one of:
 
 **Description:** HTTPRoute path
 
-###### <a name="cronJobs_pattern1_gateway_paths_items_pathType"></a>8.1.16.14.1.2. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > pathType`
+###### <a name="cronJobs_pattern1_gateway_paths_items_pathType"></a>8.1.16.14.1.3. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > pathType`
 
 |              |          |
 | ------------ | -------- |
@@ -16526,6 +16597,15 @@ Must be one of:
 | **Required** | No       |
 
 **Description:** HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix
+
+###### <a name="cronJobs_pattern1_gateway_paths_items_ruleName"></a>8.1.16.14.1.4. Property `stack > cronJobs > ^.*$ > gateway > paths > paths items > ruleName`
+
+|              |          |
+| ------------ | -------- |
+| **Type**     | `string` |
+| **Required** | No       |
+
+**Description:** Optional HTTPRoute rule name for targeting the rule from a policy. Applies to routes without gateway OIDC
 
 ##### <a name="cronJobs_pattern1_gateway_rateLimit"></a>8.1.16.15. Property `stack > cronJobs > ^.*$ > gateway > rateLimit`
 
