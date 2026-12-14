@@ -67,8 +67,32 @@
             "type": "string"
           }
         },
+        "blockedRegions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "databaseFile": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+\\.mmdb$"
+        },
         "enabled": {
           "type": "boolean"
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "contentType": {
+              "type": "string"
+            },
+            "status": {
+              "type": "integer",
+              "maximum": 599,
+              "minimum": 400
+            }
+          }
         }
       }
     },

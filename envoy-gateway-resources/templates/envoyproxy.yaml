@@ -43,7 +43,7 @@ spec:
                     - |
                       set -e
                       mkdir -p /etc/envoy/geoip
-                      aws s3 cp s3://argus-maxminddb/GeoLite2-Country.mmdb /etc/envoy/geoip/GeoLite2-Country.mmdb
+                      aws s3 cp s3://argus-maxminddb/{{ .Values.geoip.databaseFile }} /etc/envoy/geoip/{{ .Values.geoip.databaseFile }}
                     volumeMounts:
                     - name: geoip-db
                       mountPath: /etc/envoy/geoip
