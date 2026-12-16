@@ -3,7 +3,7 @@ entries:
   agent-registry-operator:
   - apiVersion: v2
     appVersion: 0.14.1
-    created: "2026-12-11T23:35:07.762290271Z"
+    created: "2026-12-16T23:08:06.930391462Z"
     dependencies:
     - condition: api.enabled
       name: stack
@@ -19,7 +19,7 @@ entries:
   argo-project:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-11T23:35:07.762870141Z"
+    created: "2026-12-16T23:08:06.930928934Z"
     description: A Helm chart for an Argo project
     digest: ad2626ac998514b08df0a7520d5beb3b68495fa1cb1115b980a7749dea7253d9
     name: argo-project
@@ -29,7 +29,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-11T23:35:07.762611434Z"
+    created: "2026-12-16T23:08:06.930679562Z"
     description: A Helm chart for an Argo project
     digest: ebe6fc6d1565dc452acb3a446d8885b61c610c65597be957d1661a2d1bbddaff
     name: argo-project
@@ -40,7 +40,7 @@ entries:
   argus-config:
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.770119446Z"
+    created: "2026-12-16T23:08:06.937788817Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 76239a41fef601aee73721187fa2294f6ff86c5ea07f92bd9772983a06c6c827
     name: argus-config
@@ -50,7 +50,7 @@ entries:
     version: 1.8.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.769592441Z"
+    created: "2026-12-16T23:08:06.937239465Z"
     description: A Helm chart for Argus Stack Configuration
     digest: b431fa0ab3ba2e1d6e8c603f37753da21d434c30470df3aa2403568017dae86c
     name: argus-config
@@ -60,7 +60,7 @@ entries:
     version: 1.7.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.769024879Z"
+    created: "2026-12-16T23:08:06.936722341Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 6d6a72debf3f36102e26ac8a0d89c7cea28ad53d852431d907569c35704bb3ab
     name: argus-config
@@ -70,7 +70,7 @@ entries:
     version: 1.7.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.76850438Z"
+    created: "2026-12-16T23:08:06.936243658Z"
     description: A Helm chart for Argus Stack Configuration
     digest: ae5ded09e213bab777f15194753b5d41ca532b0e39c9385d8e0572133e80f9d8
     name: argus-config
@@ -80,7 +80,7 @@ entries:
     version: 1.6.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.768002746Z"
+    created: "2026-12-16T23:08:06.935764868Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 57df78d6be9bf030d381922975ea4a103f9ba025943a9f94a6d049b747b16848
     name: argus-config
@@ -90,7 +90,7 @@ entries:
     version: 1.6.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.767488894Z"
+    created: "2026-12-16T23:08:06.935267838Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 9adc9bab9c1b26509593c7a0a0acb81cce117453190e04bbca6a7bd0a3664501
     name: argus-config
@@ -100,7 +100,7 @@ entries:
     version: 1.5.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.767005589Z"
+    created: "2026-12-16T23:08:06.934813351Z"
     description: A Helm chart for Argus Stack Configuration
     digest: d692c79570178529831183e71033daeebce38662da207ff9b91ff389d4e849d4
     name: argus-config
@@ -110,7 +110,7 @@ entries:
     version: 1.5.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.766552775Z"
+    created: "2026-12-16T23:08:06.934387843Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 87d877f9de32064c1f4e27dbe559a31d490df5f2bed17151cf2ca9ba382ba6f3
     name: argus-config
@@ -120,7 +120,7 @@ entries:
     version: 1.4.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.76612515Z"
+    created: "2026-12-16T23:08:06.93396675Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 3ee9dbf1aa5edcdc5bf8976cb3a0cddf69be5f97e1a4b53d6a86ad76212cadd7
     name: argus-config
@@ -130,7 +130,7 @@ entries:
     version: 1.4.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.7656885Z"
+    created: "2026-12-16T23:08:06.933556061Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 6aaad9088cf3ce85f550cee8094149cd2c15a57307db73c61372cb4d4b33eea5
     name: argus-config
@@ -140,7 +140,7 @@ entries:
     version: 1.4.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.765261228Z"
+    created: "2026-12-16T23:08:06.933154192Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 3d2d179e26e9e1596306eea0affb8a37c52b169431d727f6a99cb96e1a16eb77
     name: argus-config
@@ -150,7 +150,7 @@ entries:
     version: 1.3.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.76494031Z"
+    created: "2026-12-16T23:08:06.932846983Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 59ee48542c1b6d97c8543e870d6ba3ebe27899e867c5b2caa8ba838a30cd5881
     name: argus-config
@@ -160,7 +160,7 @@ entries:
     version: 1.2.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.764640652Z"
+    created: "2026-12-16T23:08:06.932563084Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 61303b47db60afc49029d8cfdc87944bb5ba1ddb3b1025053adccf0a0bc99564
     name: argus-config
@@ -170,7 +170,7 @@ entries:
     version: 1.2.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.764387492Z"
+    created: "2026-12-16T23:08:06.932324272Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 3c4e8e352b7d07db72eef828fef367607401863f593316d7899043580278cd4c
     name: argus-config
@@ -180,7 +180,7 @@ entries:
     version: 1.2.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.764135883Z"
+    created: "2026-12-16T23:08:06.932085656Z"
     description: A Helm chart for Argus Stack Configuration
     digest: f873d7152b1a0d6b7d175a1f426253c2f9a2b8ac11f4867816587614bfc0e5d7
     name: argus-config
@@ -190,7 +190,7 @@ entries:
     version: 1.2.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.763885997Z"
+    created: "2026-12-16T23:08:06.931855131Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 096cc72ff9c8bc5bd0f9606bbf58390ae5e013be4b7efccb2cfbedcb8ec2f856
     name: argus-config
@@ -200,7 +200,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.763644685Z"
+    created: "2026-12-16T23:08:06.931633524Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 737b916b0ee5d3ced28a7f153cce8f413d60aa9fe96e2d453f75c3039788e707
     name: argus-config
@@ -210,7 +210,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.763140113Z"
+    created: "2026-12-16T23:08:06.931171332Z"
     description: A Helm chart for Argus Stack Configuration
     digest: 45083dcad5dd850c8b772c78aae2ba7b8f5a88387d998facc02e8a0d872fcbd3
     name: argus-config
@@ -220,7 +220,7 @@ entries:
     version: 1.0.2-004399090cb0d9a6d4019216fd0c80b63db39a2e-b838543c7a2f3be8bde86768bfcc1b6b31409cf1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.763404826Z"
+    created: "2026-12-16T23:08:06.931408053Z"
     description: A Helm chart for Argus Stack Configuration
     digest: abd1ec87f62acfa2f4860b872094bf20efbe1f07dda240f69e485a2d9438b833
     name: argus-config
@@ -231,7 +231,7 @@ entries:
   basic-auth-secret:
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.771155577Z"
+    created: "2026-12-16T23:08:06.938603927Z"
     description: External Secret for Basic Auth
     digest: a298856aa9bfb6d6f32b839645b01e3e7e8732104a71a16bc49b21683ce2139f
     name: basic-auth-secret
@@ -241,7 +241,7 @@ entries:
     version: 0.5.0
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.770651686Z"
+    created: "2026-12-16T23:08:06.938323097Z"
     description: External Secret for Basic Auth
     digest: 880ae7257f4df9d85a0c13a668f9db739007e8d82c8885378d90e98b3aa737cd
     name: basic-auth-secret
@@ -251,7 +251,7 @@ entries:
     version: 0.3.1
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.770372056Z"
+    created: "2026-12-16T23:08:06.938056962Z"
     description: External Secret for Basic Auth
     digest: deb0bd23265d8d9d0a37517731c789f47508c85d67db46882a89dad6353b8b24
     name: basic-auth-secret
@@ -261,7 +261,7 @@ entries:
     version: 0.2.0
   core-platform-ecr-pull-secret:
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.771519522Z"
+    created: "2026-12-16T23:08:06.938896023Z"
     description: Distributes core-platform-prod ECR credentials with External Secrets
     digest: cf2529d5f50a150c71a46ee79ed2371fb8d17d6ca270e5a86d93d69159dff041
     name: core-platform-ecr-pull-secret
@@ -271,140 +271,140 @@ entries:
     version: 1.0.0
   grafana:
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.777470027Z"
+    created: "2026-12-16T23:08:06.944314899Z"
     digest: 5c423deae2ab23421e59c06f1b33fdd263ba535d742837a42deb299c43d9b788
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.13.0.tgz
     version: 0.13.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.775703175Z"
+    created: "2026-12-16T23:08:06.943280242Z"
     digest: b2bb6cb799782d970d0033613de75a5afaddedd048a654b8a79426bf56b2aa6d
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.12.0.tgz
     version: 0.12.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.774549301Z"
+    created: "2026-12-16T23:08:06.941990928Z"
     digest: ecdcb212c3051eb7f951eaa46ab9397e5dc8b256fff97c05be6306893d23c2ad
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.11.1.tgz
     version: 0.11.1
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.77350252Z"
+    created: "2026-12-16T23:08:06.940844938Z"
     digest: ef20d6c8963372d8be8227c54b6bb3f943cac58a6984dfb48de6a73b4869a092
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.11.0.tgz
     version: 0.11.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.772573712Z"
+    created: "2026-12-16T23:08:06.939830137Z"
     digest: 6cc40aa3c71380acdd0f18fea4076d28b92cd0dec978d6ee8432379c425a4f3b
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.10.0.tgz
     version: 0.10.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.789461637Z"
+    created: "2026-12-16T23:08:06.955963053Z"
     digest: d4a13f479e4e2af016d00898cbc274420ff9c5b6b6791327d7d2332e98143bbe
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.9.2.tgz
     version: 0.9.2
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.788576037Z"
+    created: "2026-12-16T23:08:06.955109594Z"
     digest: 749a70b5746cf7bb9ba5e4d19ca0901b8c479280ca914143a43ac516ab19e264
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.9.1.tgz
     version: 0.9.1
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.787690666Z"
+    created: "2026-12-16T23:08:06.954223577Z"
     digest: 83734398b45c11586004e6606d9cff41b66263340f631ad3bdf27bc682ee90e7
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.9.0.tgz
     version: 0.9.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.786781427Z"
+    created: "2026-12-16T23:08:06.953351073Z"
     digest: a5aec75afdf7fa6823d079a867992eb42ac23465cf41319cac4b75bdf4ebd8db
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.8.2.tgz
     version: 0.8.2
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.785871679Z"
+    created: "2026-12-16T23:08:06.952527668Z"
     digest: 47ec8674f1812556d158b08979a1ee96b85839ad1d672c8dba0144fb8ba79db2
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.8.1.tgz
     version: 0.8.1
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.78450307Z"
+    created: "2026-12-16T23:08:06.951705338Z"
     digest: 7bc99adca8f291518de3878cc924ffcfc243b6faa01868eaa104adca3d2b9c64
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.8.0.tgz
     version: 0.8.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.783649765Z"
+    created: "2026-12-16T23:08:06.95084693Z"
     digest: 7c670b95201003e7a5794fd508f34c411dbce05fd0ec1a180af44d912ffb9ee1
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.7.0.tgz
     version: 0.7.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.782908944Z"
+    created: "2026-12-16T23:08:06.949585571Z"
     digest: 5567a66c831de56ba84abbd1d3338c6caeb1ba7a5239a6acff312b5d3240d6a3
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.6.4.tgz
     version: 0.6.4
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.782220931Z"
+    created: "2026-12-16T23:08:06.948869724Z"
     digest: bda9fa1e975aad2784b65fea17949aff0f0eeeafa3b2b1722edfda4db4415ef5
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.6.3.tgz
     version: 0.6.3
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.781508901Z"
+    created: "2026-12-16T23:08:06.94819308Z"
     digest: eeff871ad4694d4853da63eb7993fc0e6839d51a8bc44a05492255305bb004dc
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.6.2.tgz
     version: 0.6.2
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.780782504Z"
+    created: "2026-12-16T23:08:06.947510422Z"
     digest: 15ab09bd73f803bacb79d5a430055029bbf9a5bacb81cc830604be46e89d8527
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.6.1.tgz
     version: 0.6.1
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.780081051Z"
+    created: "2026-12-16T23:08:06.946829167Z"
     digest: 165549417a41b36c834b44bb85d3b0969b7e61c3fdffa4ce643d02d1b8204265
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.6.0.tgz
     version: 0.6.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.779380262Z"
+    created: "2026-12-16T23:08:06.946128984Z"
     digest: 66360c71d5d07e76b369beb1fa127b5838ce752bcbd95b3b4915b41ce5cf1c4f
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.5.0.tgz
     version: 0.5.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.77867926Z"
+    created: "2026-12-16T23:08:06.945457402Z"
     digest: 0c28940b966bd08445725d3c575aa9423fa2bcd3b4424b51a8431028e91f9b82
     name: grafana
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-0.4.0.tgz
     version: 0.4.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.778024822Z"
+    created: "2026-12-16T23:08:06.944808114Z"
     digest: 58d62a3d3800076d66058912aad3fad7d90ab2dc350d3647a0d94f97ae87d655
     name: grafana
     urls:
@@ -412,7 +412,7 @@ entries:
     version: 0.3.0
   grafana-alloy:
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.804613438Z"
+    created: "2026-12-16T23:08:06.970515111Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -426,7 +426,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.14.0.tgz
     version: 0.14.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.799701312Z"
+    created: "2026-12-16T23:08:06.965730204Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -440,7 +440,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.13.0.tgz
     version: 0.13.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.79420409Z"
+    created: "2026-12-16T23:08:06.960991409Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -454,7 +454,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.10.0.tgz
     version: 0.10.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.837579487Z"
+    created: "2026-12-16T23:08:07.003445928Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -468,7 +468,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.9.0.tgz
     version: 0.9.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.832962958Z"
+    created: "2026-12-16T23:08:06.998146236Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -482,7 +482,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.8.1.tgz
     version: 0.8.1
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.828467724Z"
+    created: "2026-12-16T23:08:06.993899958Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -496,7 +496,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.7.0.tgz
     version: 0.7.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.823703717Z"
+    created: "2026-12-16T23:08:06.989965902Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -510,7 +510,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.6.0.tgz
     version: 0.6.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.819575604Z"
+    created: "2026-12-16T23:08:06.985301755Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -524,7 +524,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.5.0.tgz
     version: 0.5.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.815622333Z"
+    created: "2026-12-16T23:08:06.981306252Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -538,7 +538,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.4.0.tgz
     version: 0.4.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.811508423Z"
+    created: "2026-12-16T23:08:06.977898509Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -552,7 +552,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/grafana-alloy-0.3.0.tgz
     version: 0.3.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.808006195Z"
+    created: "2026-12-16T23:08:06.974611058Z"
     dependencies:
     - condition: enabled
       name: alloy
@@ -568,7 +568,7 @@ entries:
   karpenter-gpu-nodepool:
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.848851478Z"
+    created: "2026-12-16T23:08:07.014210814Z"
     description: A Helm chart for deploying Karpenter NodePool with GPU support, NVIDIA
       device plugin, and optional DCGM exporter
     digest: 469c8349d45d200959ffbaa8822556966dd85bb5bae933c111f390f1e5c9e746
@@ -587,7 +587,7 @@ entries:
     version: 0.7.0
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.847072852Z"
+    created: "2026-12-16T23:08:07.011939954Z"
     description: A Helm chart for deploying Karpenter NodePool with GPU support, NVIDIA
       device plugin, and optional DCGM exporter
     digest: d1bc7edb7a36bfaf274b876e49cda7dbc8ef21c91825def96c4a9c082e207cc8
@@ -606,7 +606,7 @@ entries:
     version: 0.6.0
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.845316232Z"
+    created: "2026-12-16T23:08:07.01026811Z"
     description: A Helm chart for deploying Karpenter NodePool with GPU support, NVIDIA
       device plugin, and optional DCGM exporter
     digest: 1f6d8636ffafe51fb2791659d491f0ebd8a138d9b2694e587836b222966911eb
@@ -625,7 +625,7 @@ entries:
     version: 0.4.3
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.843686495Z"
+    created: "2026-12-16T23:08:07.008680547Z"
     description: A Helm chart for deploying Karpenter NodePool with GPU support, NVIDIA
       device plugin, and optional DCGM exporter
     digest: ae3dbd991f0c0cab1283c758567931599fff890f2229080ad62dec21584c5bd7
@@ -644,7 +644,7 @@ entries:
     version: 0.4.2
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.842033465Z"
+    created: "2026-12-16T23:08:07.007121086Z"
     description: A Helm chart for deploying Karpenter NodePool with GPU support, NVIDIA
       device plugin, and optional DCGM exporter
     digest: 862e44b406861581e4cd7ce605a77e654758dd4da8535c9b139b60522297b0d5
@@ -663,7 +663,7 @@ entries:
     version: 0.4.1
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.839766677Z"
+    created: "2026-12-16T23:08:07.005536888Z"
     description: A Helm chart for deploying Karpenter NodePool with GPU support and
       NVIDIA device plugin
     digest: 2d41a81b5a41ba59be6676ddabca0e3cf6e5789f145a80825dd31a5cb6284dae
@@ -682,7 +682,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.838632783Z"
+    created: "2026-12-16T23:08:07.00445026Z"
     description: A Helm chart for deploying Karpenter NodePool with GPU support and
       NVIDIA device plugin
     digest: ea198b5bef5bfc7989627fb15f39acce8b0fbc3911f306d85fd5e0840372016f
@@ -702,7 +702,7 @@ entries:
   karpenter-nodepool:
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-11T23:35:07.849583413Z"
+    created: "2026-12-16T23:08:07.014929713Z"
     description: A Helm chart for deploying a generic Karpenter NodePool and its EC2NodeClass,
       defaulting to a cluster's default pool
     digest: 6fba4ff51f3aae4242fca2356b73650d054edb31395c0869ebfc11042dba8edf
@@ -720,7 +720,7 @@ entries:
     version: 0.1.0
   ops-telemetry:
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.856695086Z"
+    created: "2026-12-16T23:08:07.021250311Z"
     description: Durable OPS collector and native pipeline canary ingress
     digest: ce64d4c2300bbf626f307c89401e90299d4c1065702bc538b17be8930fae245e
     name: ops-telemetry
@@ -728,7 +728,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/ops-telemetry-0.3.0.tgz
     version: 0.3.0
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.854543514Z"
+    created: "2026-12-16T23:08:07.019082578Z"
     description: Durable OPS collector and native pipeline canary ingress
     digest: 910182b765adae3f538a6f85dd16ffdb3130895ae13e2051eb56288d1e960891
     name: ops-telemetry
@@ -736,7 +736,7 @@ entries:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/ops-telemetry-0.2.1.tgz
     version: 0.2.1
   - apiVersion: v2
-    created: "2026-12-11T23:35:07.851856855Z"
+    created: "2026-12-16T23:08:07.017003048Z"
     description: Durable OPS collector and native pipeline canary ingress
     digest: 93a841f9852e1fbc7bdfb628aca2d7bf2e69c11b87cfa9d85fcf81a2b14f5f02
     name: ops-telemetry
@@ -746,7 +746,7 @@ entries:
   prom2parquet:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-11T23:35:07.86106959Z"
+    created: "2026-12-16T23:08:07.02609175Z"
     description: A Helm chart for deploying prom2parquet - exports Prometheus metrics
       to Parquet format on S3
     digest: 3944b9a9aa1307c2e310cee71b79f0e84284003a7e32724486b83f08207b18ba
@@ -757,7 +757,7 @@ entries:
     version: 0.3.2
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-11T23:35:07.86026737Z"
+    created: "2026-12-16T23:08:07.025291433Z"
     description: A Helm chart for deploying prom2parquet - exports Prometheus metrics
       to Parquet format on S3
     digest: 744532c77bb96835500ab15277f7dd416a8553db5dd34d93781f0e330067d7aa
@@ -768,7 +768,7 @@ entries:
     version: 0.3.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-11T23:35:07.859469145Z"
+    created: "2026-12-16T23:08:07.023877668Z"
     description: A Helm chart for deploying prom2parquet - exports Prometheus metrics
       to Parquet format on S3
     digest: c8906482eca1f9b4d85ac8da82ae9995e41d79be89aeed4c70adf29d9cc25806
@@ -779,7 +779,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-11T23:35:07.858649539Z"
+    created: "2026-12-16T23:08:07.023115824Z"
     description: A Helm chart for deploying prom2parquet - exports Prometheus metrics
       to Parquet format on S3
     digest: b4eaf677f92ba1f67baf4792cc9a9bbbb3c0f0d1ccc8806a93ac131475a2bfaa
@@ -790,7 +790,7 @@ entries:
     version: 0.2.2
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-11T23:35:07.858009829Z"
+    created: "2026-12-16T23:08:07.022509562Z"
     description: A Helm chart for deploying prom2parquet - exports Prometheus metrics
       to Parquet format on S3
     digest: 1f9b3203054251cb10d28395fd3205a2171f2640ba5357b48cdedc7f726dd9f0
@@ -801,7 +801,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-11T23:35:07.85736586Z"
+    created: "2026-12-16T23:08:07.02187903Z"
     description: A Helm chart for deploying prom2parquet - exports Prometheus metrics
       to Parquet format on S3
     digest: 73421474b2f38c8e09dc6b43b9a05bfa012f47a66571a8668d72076041593b7c
@@ -813,7 +813,7 @@ entries:
   sso-secret:
   - apiVersion: v2
     appVersion: 0.0.1
-    created: "2026-12-11T23:35:07.861778854Z"
+    created: "2026-12-16T23:08:07.026714249Z"
     description: A Helm chart to create an SSO secret
     digest: bac12ce417c80bb481ec1d21161f4eb35642409d3873ab19b26cc75d8d9d49bc
     name: sso-secret
@@ -823,7 +823,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 0.0.1
-    created: "2026-12-11T23:35:07.861566982Z"
+    created: "2026-12-16T23:08:07.02651528Z"
     description: A Helm chart to create an SSO secret
     digest: 40b5e38fe1de7abd534124b68cbd6dc15d1da3c035d6738cbeef9cf8dc97b85d
     name: sso-secret
@@ -833,7 +833,7 @@ entries:
     version: 0.2.1
   - apiVersion: v2
     appVersion: 0.0.1
-    created: "2026-12-11T23:35:07.861338052Z"
+    created: "2026-12-16T23:08:07.026312487Z"
     description: A Helm chart to create an SSO secret
     digest: cea99b1e3efaf51589bcb6a8198ce02f30a23450cc581868cab2b23461b18435
     name: sso-secret
@@ -844,7 +844,21 @@ entries:
   stack:
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.536613977Z"
+    created: "2026-12-16T23:08:07.699961944Z"
+    dependencies:
+    - name: argus-config
+      repository: https://chanzuckerberg.github.io/argo-helm-charts
+      version: 1.8.0
+    description: A Helm chart for Argus Stack
+    digest: f423508d54a4067349a6b7e10e89457bf2ce720c5fbe21eec517415402f7d960
+    name: stack
+    type: application
+    urls:
+    - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/stack-2.72.0.tgz
+    version: 2.72.0
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2026-12-16T23:08:07.688839381Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -858,7 +872,7 @@ entries:
     version: 2.71.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.526435619Z"
+    created: "2026-12-16T23:08:07.678448319Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -872,7 +886,7 @@ entries:
     version: 2.70.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.515963411Z"
+    created: "2026-12-16T23:08:07.668155717Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -886,7 +900,7 @@ entries:
     version: 2.70.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.501076666Z"
+    created: "2026-12-16T23:08:07.65588929Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -900,7 +914,7 @@ entries:
     version: 2.69.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.490549952Z"
+    created: "2026-12-16T23:08:07.644938357Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -914,7 +928,7 @@ entries:
     version: 2.68.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.481005371Z"
+    created: "2026-12-16T23:08:07.635518587Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -928,7 +942,7 @@ entries:
     version: 2.68.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.471142662Z"
+    created: "2026-12-16T23:08:07.626219519Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -942,7 +956,7 @@ entries:
     version: 2.68.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.461553511Z"
+    created: "2026-12-16T23:08:07.616619019Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -956,7 +970,7 @@ entries:
     version: 2.67.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.452362848Z"
+    created: "2026-12-16T23:08:07.60803661Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -970,7 +984,7 @@ entries:
     version: 2.66.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.443184854Z"
+    created: "2026-12-16T23:08:07.599611088Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -984,7 +998,7 @@ entries:
     version: 2.66.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.433276377Z"
+    created: "2026-12-16T23:08:07.590978597Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -998,7 +1012,7 @@ entries:
     version: 2.65.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.424725908Z"
+    created: "2026-12-16T23:08:07.581413394Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1012,7 +1026,7 @@ entries:
     version: 2.64.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.416191234Z"
+    created: "2026-12-16T23:08:07.572841931Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1026,7 +1040,7 @@ entries:
     version: 2.63.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.407632675Z"
+    created: "2026-12-16T23:08:07.564449787Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1040,7 +1054,7 @@ entries:
     version: 2.62.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.398935106Z"
+    created: "2026-12-16T23:08:07.556209507Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1054,7 +1068,7 @@ entries:
     version: 2.62.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.390215858Z"
+    created: "2026-12-16T23:08:07.547939788Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1068,7 +1082,7 @@ entries:
     version: 2.61.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.381543634Z"
+    created: "2026-12-16T23:08:07.539721998Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1082,7 +1096,7 @@ entries:
     version: 2.61.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.373372159Z"
+    created: "2026-12-16T23:08:07.530732486Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1096,7 +1110,7 @@ entries:
     version: 2.60.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.360392278Z"
+    created: "2026-12-16T23:08:07.519374532Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1110,7 +1124,7 @@ entries:
     version: 2.59.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.352583328Z"
+    created: "2026-12-16T23:08:07.508859125Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1124,7 +1138,7 @@ entries:
     version: 2.59.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.344279423Z"
+    created: "2026-12-16T23:08:07.500712529Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1138,7 +1152,7 @@ entries:
     version: 2.58.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.335457669Z"
+    created: "2026-12-16T23:08:07.492568321Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1152,7 +1166,7 @@ entries:
     version: 2.57.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.32818191Z"
+    created: "2026-12-16T23:08:07.485336829Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1166,7 +1180,7 @@ entries:
     version: 2.57.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.320891153Z"
+    created: "2026-12-16T23:08:07.477273374Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1180,7 +1194,7 @@ entries:
     version: 2.56.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.313628605Z"
+    created: "2026-12-16T23:08:07.469537656Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1194,7 +1208,7 @@ entries:
     version: 2.55.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.306504222Z"
+    created: "2026-12-16T23:08:07.462736356Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1208,7 +1222,7 @@ entries:
     version: 2.54.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.298936141Z"
+    created: "2026-12-16T23:08:07.454841463Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1222,7 +1236,7 @@ entries:
     version: 2.53.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.29129597Z"
+    created: "2026-12-16T23:08:07.445965162Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1236,7 +1250,7 @@ entries:
     version: 2.52.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.283118874Z"
+    created: "2026-12-16T23:08:07.437921267Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1250,7 +1264,7 @@ entries:
     version: 2.51.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.27585772Z"
+    created: "2026-12-16T23:08:07.429992602Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1264,7 +1278,7 @@ entries:
     version: 2.50.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.268128311Z"
+    created: "2026-12-16T23:08:07.422671463Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1278,7 +1292,7 @@ entries:
     version: 2.50.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.255506705Z"
+    created: "2026-12-16T23:08:07.412103684Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1292,7 +1306,7 @@ entries:
     version: 2.49.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.248323976Z"
+    created: "2026-12-16T23:08:07.404651545Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1306,7 +1320,7 @@ entries:
     version: 2.49.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.239823706Z"
+    created: "2026-12-16T23:08:07.397178213Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1320,7 +1334,7 @@ entries:
     version: 2.48.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.23252426Z"
+    created: "2026-12-16T23:08:07.390485021Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1334,7 +1348,7 @@ entries:
     version: 2.47.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.224828844Z"
+    created: "2026-12-16T23:08:07.380899675Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1348,7 +1362,7 @@ entries:
     version: 2.46.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.217605811Z"
+    created: "2026-12-16T23:08:07.374002689Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1362,7 +1376,7 @@ entries:
     version: 2.45.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.21086701Z"
+    created: "2026-12-16T23:08:07.367919911Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1376,7 +1390,7 @@ entries:
     version: 2.44.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.204702369Z"
+    created: "2026-12-16T23:08:07.36018247Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1390,7 +1404,7 @@ entries:
     version: 2.43.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.198029192Z"
+    created: "2026-12-16T23:08:07.354106576Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1404,7 +1418,7 @@ entries:
     version: 2.43.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.191945149Z"
+    created: "2026-12-16T23:08:07.346366198Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1418,7 +1432,7 @@ entries:
     version: 2.43.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.18395851Z"
+    created: "2026-12-16T23:08:07.340347803Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1432,7 +1446,7 @@ entries:
     version: 2.42.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.177765471Z"
+    created: "2026-12-16T23:08:07.333515784Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1446,7 +1460,7 @@ entries:
     version: 2.41.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.170678947Z"
+    created: "2026-12-16T23:08:07.326877836Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1460,7 +1474,7 @@ entries:
     version: 2.40.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.161344161Z"
+    created: "2026-12-16T23:08:07.318097976Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1474,7 +1488,7 @@ entries:
     version: 2.39.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.156256996Z"
+    created: "2026-12-16T23:08:07.31275241Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1488,7 +1502,7 @@ entries:
     version: 2.38.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.15058672Z"
+    created: "2026-12-16T23:08:07.307786454Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1502,7 +1516,7 @@ entries:
     version: 2.37.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.145560576Z"
+    created: "2026-12-16T23:08:07.302400864Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1516,7 +1530,7 @@ entries:
     version: 2.36.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.140089864Z"
+    created: "2026-12-16T23:08:07.297463313Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1530,7 +1544,7 @@ entries:
     version: 2.35.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.135050658Z"
+    created: "2026-12-16T23:08:07.291847346Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1544,7 +1558,7 @@ entries:
     version: 2.35.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.129601418Z"
+    created: "2026-12-16T23:08:07.286925572Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1558,7 +1572,7 @@ entries:
     version: 2.35.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.124554663Z"
+    created: "2026-12-16T23:08:07.281597458Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1572,7 +1586,7 @@ entries:
     version: 2.33.5
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.119101543Z"
+    created: "2026-12-16T23:08:07.276649118Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1586,7 +1600,7 @@ entries:
     version: 2.33.4
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.11408678Z"
+    created: "2026-12-16T23:08:07.271344946Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1600,7 +1614,7 @@ entries:
     version: 2.33.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.108634275Z"
+    created: "2026-12-16T23:08:07.266399788Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1614,7 +1628,7 @@ entries:
     version: 2.33.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.103634001Z"
+    created: "2026-12-16T23:08:07.261099497Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1628,7 +1642,7 @@ entries:
     version: 2.33.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.098231982Z"
+    created: "2026-12-16T23:08:07.256144781Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1642,7 +1656,7 @@ entries:
     version: 2.33.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.09319244Z"
+    created: "2026-12-16T23:08:07.250801989Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1656,7 +1670,7 @@ entries:
     version: 2.32.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.087755877Z"
+    created: "2026-12-16T23:08:07.245862304Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1670,7 +1684,7 @@ entries:
     version: 2.31.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.08288074Z"
+    created: "2026-12-16T23:08:07.240630935Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1684,7 +1698,7 @@ entries:
     version: 2.30.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.075691225Z"
+    created: "2026-12-16T23:08:07.233523698Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1698,7 +1712,7 @@ entries:
     version: 2.29.4
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.07082979Z"
+    created: "2026-12-16T23:08:07.228456065Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1712,7 +1726,7 @@ entries:
     version: 2.29.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.065450975Z"
+    created: "2026-12-16T23:08:07.223715736Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1726,7 +1740,7 @@ entries:
     version: 2.29.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.060609684Z"
+    created: "2026-12-16T23:08:07.218496994Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1740,7 +1754,7 @@ entries:
     version: 2.29.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.055445153Z"
+    created: "2026-12-16T23:08:07.213751035Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1754,7 +1768,7 @@ entries:
     version: 2.29.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.050553909Z"
+    created: "2026-12-16T23:08:07.208558147Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1768,7 +1782,7 @@ entries:
     version: 2.28.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.045046028Z"
+    created: "2026-12-16T23:08:07.203866587Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1782,7 +1796,7 @@ entries:
     version: 2.27.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.040297823Z"
+    created: "2026-12-16T23:08:07.198293647Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1796,7 +1810,7 @@ entries:
     version: 2.26.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.034250006Z"
+    created: "2026-12-16T23:08:07.193583216Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1810,7 +1824,7 @@ entries:
     version: 2.26.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.029459849Z"
+    created: "2026-12-16T23:08:07.187105986Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1824,7 +1838,7 @@ entries:
     version: 2.25.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.024508035Z"
+    created: "2026-12-16T23:08:07.182897844Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1838,7 +1852,7 @@ entries:
     version: 2.24.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.020138635Z"
+    created: "2026-12-16T23:08:07.178074128Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1852,7 +1866,7 @@ entries:
     version: 2.24.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.015455899Z"
+    created: "2026-12-16T23:08:07.173257895Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1866,7 +1880,7 @@ entries:
     version: 2.23.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.011263679Z"
+    created: "2026-12-16T23:08:07.168784439Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1880,7 +1894,7 @@ entries:
     version: 2.23.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.006239579Z"
+    created: "2026-12-16T23:08:07.163717684Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1894,7 +1908,7 @@ entries:
     version: 2.22.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.002072762Z"
+    created: "2026-12-16T23:08:07.159110865Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1908,7 +1922,7 @@ entries:
     version: 2.21.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.997323992Z"
+    created: "2026-12-16T23:08:07.154764905Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1922,7 +1936,7 @@ entries:
     version: 2.20.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.992925496Z"
+    created: "2026-12-16T23:08:07.150194689Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1936,7 +1950,7 @@ entries:
     version: 2.20.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.979637112Z"
+    created: "2026-12-16T23:08:07.137061985Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1950,7 +1964,7 @@ entries:
     version: 2.19.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.974273895Z"
+    created: "2026-12-16T23:08:07.132516834Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1964,7 +1978,7 @@ entries:
     version: 2.19.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.970090061Z"
+    created: "2026-12-16T23:08:07.128485213Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1978,7 +1992,7 @@ entries:
     version: 2.18.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.965352039Z"
+    created: "2026-12-16T23:08:07.124079702Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -1992,7 +2006,7 @@ entries:
     version: 2.17.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.960470321Z"
+    created: "2026-12-16T23:08:07.120136038Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2006,7 +2020,7 @@ entries:
     version: 2.17.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.956337893Z"
+    created: "2026-12-16T23:08:07.116026412Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2020,7 +2034,7 @@ entries:
     version: 2.16.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.952848554Z"
+    created: "2026-12-16T23:08:07.112871201Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2034,7 +2048,7 @@ entries:
     version: 2.15.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.949333706Z"
+    created: "2026-12-16T23:08:07.109861322Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2048,7 +2062,7 @@ entries:
     version: 2.14.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.946245244Z"
+    created: "2026-12-16T23:08:07.106468094Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2062,7 +2076,7 @@ entries:
     version: 2.13.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.942684119Z"
+    created: "2026-12-16T23:08:07.103381779Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2076,7 +2090,7 @@ entries:
     version: 2.12.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.939625754Z"
+    created: "2026-12-16T23:08:07.100465051Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2090,7 +2104,7 @@ entries:
     version: 2.11.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.936606436Z"
+    created: "2026-12-16T23:08:07.096430608Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2104,7 +2118,7 @@ entries:
     version: 2.10.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.933126492Z"
+    created: "2026-12-16T23:08:07.093371221Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2118,7 +2132,7 @@ entries:
     version: 2.10.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.929722232Z"
+    created: "2026-12-16T23:08:07.090493056Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2132,7 +2146,7 @@ entries:
     version: 2.10.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.926543055Z"
+    created: "2026-12-16T23:08:07.086960484Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2146,7 +2160,7 @@ entries:
     version: 2.10.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.543567489Z"
+    created: "2026-12-16T23:08:07.706724902Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2160,7 +2174,7 @@ entries:
     version: 2.9.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.540567839Z"
+    created: "2026-12-16T23:08:07.703826799Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2174,7 +2188,7 @@ entries:
     version: 2.8.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.503687207Z"
+    created: "2026-12-16T23:08:07.657898052Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2188,7 +2202,7 @@ entries:
     version: 2.7.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.364734273Z"
+    created: "2026-12-16T23:08:07.523385534Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2202,7 +2216,7 @@ entries:
     version: 2.6.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.362527826Z"
+    created: "2026-12-16T23:08:07.521393903Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2216,7 +2230,7 @@ entries:
     version: 2.6.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.259458474Z"
+    created: "2026-12-16T23:08:07.415934055Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2230,7 +2244,7 @@ entries:
     version: 2.5.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.257492436Z"
+    created: "2026-12-16T23:08:07.414021044Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2244,7 +2258,7 @@ entries:
     version: 2.5.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.165171279Z"
+    created: "2026-12-16T23:08:07.321805035Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2258,7 +2272,7 @@ entries:
     version: 2.4.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.163261199Z"
+    created: "2026-12-16T23:08:07.319992953Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2272,7 +2286,7 @@ entries:
     version: 2.4.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:08.077603881Z"
+    created: "2026-12-16T23:08:07.235361026Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2286,7 +2300,7 @@ entries:
     version: 2.3.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.988228738Z"
+    created: "2026-12-16T23:08:07.146155092Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2300,7 +2314,7 @@ entries:
     version: 2.2.4
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.986365968Z"
+    created: "2026-12-16T23:08:07.144300722Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2314,7 +2328,7 @@ entries:
     version: 2.2.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.984503593Z"
+    created: "2026-12-16T23:08:07.141795299Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2328,7 +2342,7 @@ entries:
     version: 2.2.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.982635392Z"
+    created: "2026-12-16T23:08:07.139977465Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2342,7 +2356,7 @@ entries:
     version: 2.2.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.981130414Z"
+    created: "2026-12-16T23:08:07.138513838Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2356,7 +2370,7 @@ entries:
     version: 2.2.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.922775334Z"
+    created: "2026-12-16T23:08:07.083933227Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2370,7 +2384,7 @@ entries:
     version: 2.1.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.921117635Z"
+    created: "2026-12-16T23:08:07.082526157Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2384,7 +2398,7 @@ entries:
     version: 2.1.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.919657678Z"
+    created: "2026-12-16T23:08:07.081127504Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2398,7 +2412,7 @@ entries:
     version: 2.1.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.918167601Z"
+    created: "2026-12-16T23:08:07.079736236Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2412,7 +2426,7 @@ entries:
     version: 2.1.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.916723111Z"
+    created: "2026-12-16T23:08:07.077935764Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2426,7 +2440,7 @@ entries:
     version: 2.0.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.897098426Z"
+    created: "2026-12-16T23:08:07.059334667Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2440,7 +2454,7 @@ entries:
     version: 1.20.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.895627295Z"
+    created: "2026-12-16T23:08:07.057936055Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2454,7 +2468,7 @@ entries:
     version: 1.20.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.893527505Z"
+    created: "2026-12-16T23:08:07.056580716Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2468,7 +2482,7 @@ entries:
     version: 1.20.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.891072402Z"
+    created: "2026-12-16T23:08:07.054418908Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2482,7 +2496,7 @@ entries:
     version: 1.19.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.889629701Z"
+    created: "2026-12-16T23:08:07.05303824Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2496,7 +2510,7 @@ entries:
     version: 1.18.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.888209055Z"
+    created: "2026-12-16T23:08:07.051666984Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2510,7 +2524,7 @@ entries:
     version: 1.17.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.886774173Z"
+    created: "2026-12-16T23:08:07.049811498Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2524,7 +2538,7 @@ entries:
     version: 1.16.4
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.885370987Z"
+    created: "2026-12-16T23:08:07.048459408Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2538,7 +2552,7 @@ entries:
     version: 1.16.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.883943991Z"
+    created: "2026-12-16T23:08:07.047136126Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2552,7 +2566,7 @@ entries:
     version: 1.16.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.882479874Z"
+    created: "2026-12-16T23:08:07.045782863Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2566,7 +2580,7 @@ entries:
     version: 1.16.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.880988328Z"
+    created: "2026-12-16T23:08:07.044433777Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2580,7 +2594,7 @@ entries:
     version: 1.16.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.878964616Z"
+    created: "2026-12-16T23:08:07.043089859Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2594,7 +2608,7 @@ entries:
     version: 1.15.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.877561012Z"
+    created: "2026-12-16T23:08:07.041733249Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2608,7 +2622,7 @@ entries:
     version: 1.14.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.876150934Z"
+    created: "2026-12-16T23:08:07.040381118Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2622,7 +2636,7 @@ entries:
     version: 1.13.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.874745689Z"
+    created: "2026-12-16T23:08:07.038984329Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2636,7 +2650,7 @@ entries:
     version: 1.12.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.873305498Z"
+    created: "2026-12-16T23:08:07.036838626Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2650,7 +2664,7 @@ entries:
     version: 1.11.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.871907293Z"
+    created: "2026-12-16T23:08:07.035538433Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2664,7 +2678,7 @@ entries:
     version: 1.11.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.870472502Z"
+    created: "2026-12-16T23:08:07.034235778Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2678,7 +2692,7 @@ entries:
     version: 1.10.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.86911844Z"
+    created: "2026-12-16T23:08:07.032957541Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2692,7 +2706,7 @@ entries:
     version: 1.10.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.867751004Z"
+    created: "2026-12-16T23:08:07.031665856Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2706,7 +2720,7 @@ entries:
     version: 1.10.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.866339006Z"
+    created: "2026-12-16T23:08:07.030388538Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2720,7 +2734,7 @@ entries:
     version: 1.10.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.915246251Z"
+    created: "2026-12-16T23:08:07.076376992Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2734,7 +2748,7 @@ entries:
     version: 1.9.4
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.9139198Z"
+    created: "2026-12-16T23:08:07.075116133Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2748,7 +2762,7 @@ entries:
     version: 1.9.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.912568134Z"
+    created: "2026-12-16T23:08:07.073852895Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2762,7 +2776,7 @@ entries:
     version: 1.9.2
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.911171824Z"
+    created: "2026-12-16T23:08:07.072583782Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2776,7 +2790,7 @@ entries:
     version: 1.9.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.90913898Z"
+    created: "2026-12-16T23:08:07.071341458Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2790,7 +2804,7 @@ entries:
     version: 1.9.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.907805677Z"
+    created: "2026-12-16T23:08:07.070085489Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2804,7 +2818,7 @@ entries:
     version: 1.8.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.906566889Z"
+    created: "2026-12-16T23:08:07.068896956Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2818,7 +2832,7 @@ entries:
     version: 1.7.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.905343772Z"
+    created: "2026-12-16T23:08:07.067747176Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2832,7 +2846,7 @@ entries:
     version: 1.6.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.904121977Z"
+    created: "2026-12-16T23:08:07.066566241Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2846,7 +2860,7 @@ entries:
     version: 1.6.1-b838543c7a2f3be8bde86768bfcc1b6b31409cf1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.902883287Z"
+    created: "2026-12-16T23:08:07.065347424Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2860,7 +2874,7 @@ entries:
     version: 1.6.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.901653975Z"
+    created: "2026-12-16T23:08:07.063547395Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2874,7 +2888,7 @@ entries:
     version: 1.5.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.900426633Z"
+    created: "2026-12-16T23:08:07.062463245Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2888,7 +2902,7 @@ entries:
     version: 1.4.8
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.899243566Z"
+    created: "2026-12-16T23:08:07.061359461Z"
     dependencies:
     - name: argus-config
       repository: https://chanzuckerberg.github.io/argo-helm-charts
@@ -2902,7 +2916,7 @@ entries:
     version: 1.4.5
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.898029081Z"
+    created: "2026-12-16T23:08:07.060225754Z"
     description: A Helm chart for Happy Stack
     digest: ee110618102c701946e6bb09b4fa4f6eb3b3959adce3bdf4428fd41a9f4b215f
     name: stack
@@ -2912,7 +2926,7 @@ entries:
     version: 1.3.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.892057883Z"
+    created: "2026-12-16T23:08:07.055222769Z"
     description: A Helm chart for Happy Stack
     digest: 8b6ec66f9078ac1c677d072d985eab5a6a6bcdbab78b09bab71a61ab59eaf68f
     name: stack
@@ -2922,7 +2936,7 @@ entries:
     version: 1.2.0
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.864313924Z"
+    created: "2026-12-16T23:08:07.029085218Z"
     description: A Helm chart for Happy Stack
     digest: e2ae1793c041325cf2d635c75197bcfdd09f5fd3443f34a8c9f0850a43e30a58
     name: stack
@@ -2932,7 +2946,7 @@ entries:
     version: 1.1.4
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.863466412Z"
+    created: "2026-12-16T23:08:07.028298596Z"
     description: A Helm chart for Happy Stack
     digest: 940f2cbf5b42cf219771154aa398d6da0c48c58f97e9789326d522579a202420
     name: stack
@@ -2942,7 +2956,7 @@ entries:
     version: 1.1.3
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-11T23:35:07.86260866Z"
+    created: "2026-12-16T23:08:07.027506976Z"
     description: A Helm chart for Happy Stack
     digest: 912e11610c23d133929f7088ccaf097cfed0441a80604d6ddb3b9f7eb9bad99a
     name: stack
@@ -2950,4 +2964,4 @@ entries:
     urls:
     - https://github.com/chanzuckerberg/argo-helm-charts/raw/artifacts/stack-1.1.2.tgz
     version: 1.1.2
-generated: "2026-12-11T23:35:07.747883565Z"
+generated: "2026-12-16T23:08:06.917422357Z"
