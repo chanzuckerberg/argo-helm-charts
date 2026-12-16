@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.72.0](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.71.0...stack-v2.72.0) (2026-12-16)
+
+
+### Features
+
+* **stack:** render securityContext in cron jobs ([#659](https://github.com/chanzuckerberg/argo-helm-charts/issues/659)) ([e73c1ef](https://github.com/chanzuckerberg/argo-helm-charts/commit/e73c1ef6519418143b038c36244165846d9481bd))
+
 ## [2.71.0](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.70.1...stack-v2.71.0) (2026-12-11)
 
 
