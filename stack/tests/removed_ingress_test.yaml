@@ -2,6 +2,7 @@ suite: test the removed nginx Ingress surface
 templates:
   - httproute.yaml
   - gateway-securitypolicy-shared.yaml
+  - gateway-securitypolicy.yaml
 tests:
   - it: should accept the ingress host that Argus injects
     set:
@@ -55,3 +56,28 @@ tests:
             enabled: true
     asserts:
       - failedTemplate: {}
+
+  - it: should fail when a service sets gateway.dnsOwner
+    set:
+      services:
+        web:
+          gateway:
+            dnsOwner: gateway
+    asserts:
+      - template: gateway-securitypolicy.yaml
+        failedTemplate:
+          errorPattern: "gateway.dnsOwner, which was removed"
+
+  - it: should fail when global.gateway.dnsOwner is set
+    set:
+      global:
+        gateway:
+          dnsOwner: gateway
+      services:
+        web:
+          gateway:
+            enabled: true
+    asserts:
+      - template: gateway-securitypolicy-shared.yaml
+        failedTemplate:
+          errorPattern: "global.gateway.dnsOwner was removed"

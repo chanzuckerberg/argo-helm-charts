@@ -717,6 +717,9 @@ ignore it. Takes (dict "root" $ "name" <serviceName>).
 */}}
 {{- define "securityPolicy.validateRemovedGlobalKeys" -}}
 {{- $root := .root -}}
+{{- if hasKey ($root.Values.global.gateway | default dict) "dnsOwner" -}}
+  {{- fail "global.gateway.dnsOwner was removed with the nginx Ingress. The gateway always owns DNS, so delete the key." -}}
+{{- end -}}
 {{- if hasKey $root.Values.global "oidcProxy" -}}
   {{- fail "global.oidcProxy was removed with the nginx Ingress. Protect services with an OIDC global.securityPolicies entry and gateway.securityPolicy." -}}
 {{- end -}}
@@ -739,6 +742,9 @@ ignore it. Takes (dict "root" $ "name" <serviceName>).
 {{- $root := .root -}}
 {{- $sv := index (fromYaml (include "stack.networkEndpoints" $root)) .name -}}
 {{- $g := ($sv.gateway | default dict) -}}
+{{- if hasKey $g "dnsOwner" -}}
+  {{- fail (printf "service %q sets gateway.dnsOwner, which was removed with the nginx Ingress. The gateway always owns DNS, so delete the key." $.name) -}}
+{{- end -}}
 {{- if hasKey $sv "ingress" -}}
   {{- fail (printf "service %q sets ingress, which was removed with the nginx Ingress. Route it with gateway." $.name) -}}
 {{- end -}}
