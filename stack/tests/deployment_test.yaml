@@ -239,8 +239,6 @@ tests:
         fullnameOverride: "overwrittenfull"
       services:
         service1:
-          ingress:
-            oidcProtected: true
           args: ["arg1", "arg2"]
           command: ["command1", "command2"]
           autoscaling:

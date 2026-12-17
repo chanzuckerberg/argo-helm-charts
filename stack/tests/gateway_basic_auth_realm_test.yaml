@@ -6,8 +6,6 @@ tests:
   - it: should render a BackendTrafficPolicy with a 401 responseOverride when the policy sets a realm and nothing else needs one
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -81,8 +79,6 @@ tests:
   - it: should put the realm override and requestBuffer in the same per-route policy
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -113,8 +109,6 @@ tests:
   - it: should cover the vanity rule route as well as the primary route
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -150,8 +144,6 @@ tests:
   - it: should not render a policy for the public skipAuth route when the realm is the only setting
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -178,8 +170,6 @@ tests:
   - it: should keep traffic settings on the public route but never the realm override
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -219,8 +209,6 @@ tests:
   - it: should restate a custom Strict-Transport-Security value from responseHeaders.set
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -246,8 +234,6 @@ tests:
   - it: should render no responseOverride when basic auth has no realm
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -272,8 +258,6 @@ tests:
   - it: should render nothing for a service whose policy has no realm and no traffic settings
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -292,8 +276,6 @@ tests:
   - it: should fail when a realm is set without basic auth enabled
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -313,8 +295,6 @@ tests:
   - it: should not touch a service that attaches a different policy
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com

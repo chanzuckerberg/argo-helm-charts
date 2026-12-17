@@ -1,0 +1,57 @@
+suite: test the removed nginx Ingress surface
+templates:
+  - httproute.yaml
+  - gateway-securitypolicy-shared.yaml
+tests:
+  - it: should accept the ingress host that Argus injects
+    set:
+      global:
+        ingress:
+          host: app.example.com
+        gateway:
+          host: app.example.com
+      services:
+        web:
+          gateway:
+            enabled: true
+    asserts:
+      - template: httproute.yaml
+        hasDocuments:
+          count: 1
+
+  - it: should fail when global.ingress sets anything but host
+    set:
+      global:
+        ingress:
+          enabled: true
+      services:
+        web:
+          gateway:
+            enabled: true
+    asserts:
+      - template: gateway-securitypolicy-shared.yaml
+        failedTemplate:
+          errorPattern: "global.ingress.enabled was removed"
+
+  - it: should fail when global.oidcProxy is set
+    set:
+      global:
+        oidcProxy:
+          enabled: true
+      services:
+        web:
+          gateway:
+            enabled: true
+    asserts:
+      - template: gateway-securitypolicy-shared.yaml
+        failedTemplate:
+          errorPattern: "global.oidcProxy was removed"
+
+  - it: should reject a per-service ingress block
+    set:
+      services:
+        web:
+          ingress:
+            enabled: true
+    asserts:
+      - failedTemplate: {}

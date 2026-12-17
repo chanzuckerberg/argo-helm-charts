@@ -6,8 +6,6 @@ tests:
 - it: should render a plain prefix as a PathPrefix match
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -31,8 +29,6 @@ tests:
 - it: should fail when a path carries regex anchors carried over from the nginx form
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -49,8 +45,6 @@ tests:
 - it: should fail when a path would shadow the protected route for every request
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com

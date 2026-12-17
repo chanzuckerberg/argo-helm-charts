@@ -9,8 +9,6 @@ tests:
     template: templates/httproute.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -31,8 +29,6 @@ tests:
     template: templates/httproute.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -60,8 +56,6 @@ tests:
     documentIndex: 1
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -84,8 +78,6 @@ tests:
     template: templates/gateway-httproutefilter.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -99,8 +91,6 @@ tests:
     template: templates/gateway-httproutefilter.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -135,8 +125,6 @@ tests:
     template: templates/httproute.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -164,8 +152,6 @@ tests:
     documentIndex: 1
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -188,8 +174,6 @@ tests:
     template: templates/gateway-httproutefilter.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -212,8 +196,6 @@ tests:
     template: templates/gateway-httproutefilter.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -229,8 +211,6 @@ tests:
     template: templates/gateway-httproutefilter.yaml
     set:
       global:
-        ingress:
-          enabled: true
         gateway:
           enabled: false
           host: app.example.com
@@ -248,8 +228,6 @@ tests:
     documentIndex: 0
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -279,8 +257,6 @@ tests:
     documentIndex: 1
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -308,9 +284,6 @@ tests:
   - it: renders the filter for a service the gateway auto-enables
     template: templates/gateway-httproutefilter.yaml
     set:
-      global:
-        ingress:
-          enabled: false
       services:
         service1:
           gateway:
@@ -332,8 +305,6 @@ tests:
     template: templates/gateway-httproutefilter.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -352,8 +323,6 @@ tests:
     template: templates/gateway-oidc.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -375,8 +344,6 @@ tests:
     template: templates/gateway-oidc.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -395,8 +362,6 @@ tests:
     template: templates/gateway-securitypolicy-shared.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -414,8 +379,6 @@ tests:
     template: templates/gateway-securitypolicy-shared.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -436,8 +399,6 @@ tests:
     template: templates/gateway-securitypolicy-shared.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -462,8 +423,6 @@ tests:
     template: templates/gateway-securitypolicy-shared.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -488,8 +447,6 @@ tests:
     template: templates/gateway-securitypolicy-shared.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -513,8 +470,6 @@ tests:
     template: templates/gateway-oidc.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -539,8 +494,6 @@ tests:
     template: templates/gateway-oidc.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com

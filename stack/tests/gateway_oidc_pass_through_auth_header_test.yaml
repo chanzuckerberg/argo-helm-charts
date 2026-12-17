@@ -4,8 +4,6 @@ templates:
 - gateway-securitypolicy-shared.yaml
 set:
   global:
-    ingress:
-      enabled: false
     gateway:
       enabled: true
       host: api.example.com

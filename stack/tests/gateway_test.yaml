@@ -6,8 +6,6 @@ tests:
   - it: should not create HTTPRoute when gateway.enabled=false
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: false
       services:
@@ -19,8 +17,6 @@ tests:
   - it: should create primary HTTPRoute for gateway.host
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -98,8 +94,6 @@ tests:
     set:
       global:
         fullnameOverride: myapp
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -159,8 +153,6 @@ tests:
   - it: should inherit default paths when rule doesn't specify paths
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -206,8 +198,6 @@ tests:
   - it: should use custom paths when rule specifies paths
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -238,8 +228,6 @@ tests:
   - it: should set parentRefs correctly for all HTTPRoutes
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -283,8 +271,6 @@ tests:
   - it: should include labels and annotations on all HTTPRoutes
     set:
       global:
-        ingress:
-          enabled: false
         annotations:
           global-annotation: "global-value"
         gateway:
@@ -321,8 +307,6 @@ tests:
   - it: should support weight in path configuration
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -355,8 +339,6 @@ tests:
   - it: should not create HTTPRoute when oidcProtected=true (handled by gateway-oidc.yaml)
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -370,8 +352,6 @@ tests:
   - it: should include service labels
     set:
       global:
-        ingress:
-          enabled: false
         argusMetadata:
           envName: "production"
         gateway:
@@ -388,8 +368,6 @@ tests:
   - it: should attach the HTTPRoute to the ListenerSet when vanity is enabled
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: tools.czi.team
@@ -420,8 +398,6 @@ tests:
   - it: rule with vanity enabled attaches its HTTPRoute to the per-rule ListenerSet
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: primary.dev.czi.team
@@ -464,8 +440,6 @@ tests:
   - it: should apply default 60s timeouts to gateway routes
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -487,8 +461,6 @@ tests:
   - it: should add a URLRewrite filter for hostRewrite
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -508,8 +480,6 @@ tests:
   - it: should add a RequestHeaderModifier filter
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -532,8 +502,6 @@ tests:
   - it: should render a redirect-only rule when redirect is enabled
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com

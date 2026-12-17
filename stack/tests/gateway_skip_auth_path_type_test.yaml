@@ -6,8 +6,6 @@ tests:
 - it: should default to PathPrefix when pathType is omitted
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -26,8 +24,6 @@ tests:
 - it: should render Exact when pathType is Exact
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -56,8 +52,6 @@ tests:
 - it: should mix Exact and PathPrefix entries on one service
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -82,8 +76,6 @@ tests:
 - it: should fail on an unknown pathType
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -101,8 +93,6 @@ tests:
 - it: should still reject the root path under PathPrefix
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -119,8 +109,6 @@ tests:
 - it: should allow the root path under Exact
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com

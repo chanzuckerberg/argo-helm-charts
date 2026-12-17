@@ -6,8 +6,6 @@ tests:
 - it: should fail rather than silently publish a service still setting gateway.oidcProtected
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -24,8 +22,6 @@ tests:
 - it: should reject a per-service oidcProxyGateway block at the schema
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -44,8 +40,6 @@ tests:
 - it: should fail on a global oidcProxyGateway block
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -64,8 +58,6 @@ tests:
 - it: should fail on per-service gateway.cors
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com

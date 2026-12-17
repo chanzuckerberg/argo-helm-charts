@@ -13,8 +13,6 @@ tests:
 - it: should render both sides when a claimToHeaders header is also in requestHeaders.remove
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -61,8 +59,6 @@ tests:
 - it: should render both sides when requestHeaders.remove names the header a provider extracts the token from
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -116,8 +112,6 @@ tests:
 - it: should leave the remove list alone when it names no injected header
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com

@@ -6,8 +6,6 @@ tests:
 - it: should render claimToHeaders and extractFrom on a provider that sets them
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -58,8 +56,6 @@ tests:
 - it: should emit one claim into several headers so every consumer shape is served
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -93,8 +89,6 @@ tests:
 - it: should omit both keys when a provider does not set them
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -118,8 +112,6 @@ tests:
 - it: should fail when a claimToHeaders entry omits claim
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -143,8 +135,6 @@ tests:
 - it: should fail when a claimToHeaders entry omits header
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -168,8 +158,6 @@ tests:
 - it: should pin that the built-in oidc-protected-default renders no jwt block and so injects no claim headers
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -196,8 +184,6 @@ tests:
 - it: should keep claimToHeaders per provider when a policy declares several
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -244,8 +230,6 @@ tests:
 - it: should pass extractFrom through unchanged when the token arrives in a cookie or a query param
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -281,8 +265,6 @@ tests:
 - it: should render the single-provider jwt shorthand with no claimToHeaders, which only the providers list can carry
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -314,8 +296,6 @@ tests:
   # Declaring providers replaces the built-in list outright.
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -376,8 +356,6 @@ tests:
   # Accepted. Fail the render instead.
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -398,8 +376,6 @@ tests:
   # assumptions no longer apply and the override must be allowed.
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -436,8 +412,6 @@ tests:
   # default while oidc.forwardIDToken.header is renamed is the same silent 401.
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -460,8 +434,6 @@ tests:
   # read, so every request 401s behind a policy that reports Accepted.
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -480,8 +452,6 @@ tests:
 - it: should render audiences when a provider pins them
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -509,8 +479,6 @@ tests:
   # silently, so the policy applied clean while doing something else.
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -552,8 +520,6 @@ tests:
 - it: should accept a local key set in place of a remote one
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -585,8 +551,6 @@ tests:
 - it: should reject a provider that names both key sources
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -614,8 +578,6 @@ tests:
   # providers list takes the policy out of the chart's hands.
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -638,8 +600,6 @@ tests:
 - it: should reject forwardIDToken disabled even when jwt is present without providers
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com

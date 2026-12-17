@@ -6,8 +6,6 @@ tests:
 - it: should render one ListenerSet when several services share a vanity host
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -52,8 +50,6 @@ tests:
 - it: should still render one ListenerSet per distinct vanity host
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -83,8 +79,6 @@ tests:
 - it: should keep the per-service name when only one service declares the host
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team

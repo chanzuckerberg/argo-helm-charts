@@ -6,8 +6,6 @@ tests:
   - it: should create no BackendTrafficPolicy when no relevant features are set
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -20,8 +18,6 @@ tests:
   - it: should render consistent-hash cookie session affinity
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -61,8 +57,6 @@ tests:
   - it: should render a local rate limit and connect timeout
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -95,8 +89,6 @@ tests:
   - it: should create one BackendTrafficPolicy per route (primary + rules)
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -124,8 +116,6 @@ tests:
   - it: should also target the protectedPaths public remainder route
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
