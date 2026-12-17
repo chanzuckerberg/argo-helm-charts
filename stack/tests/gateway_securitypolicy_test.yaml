@@ -7,8 +7,6 @@ tests:
 - it: should create no SecurityPolicy when no security features are set
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -20,8 +18,6 @@ tests:
 - it: should create a SecurityPolicy named -oidc for the primary host
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -64,8 +60,6 @@ tests:
 - it: should namespace redirectURL and logoutPath under the derived base path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -94,8 +88,6 @@ tests:
 - it: should namespace redirectURL and logoutPath under the first non-root Prefix path when multiple paths are configured
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -126,8 +118,6 @@ tests:
 - it: should point both clientIDRef and clientSecret at the global secret by default
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -150,8 +140,6 @@ tests:
 - it: should ignore Argus app secrets when choosing the credential secret
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -171,8 +159,6 @@ tests:
 - it: should honor a custom globalSecretName
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -192,8 +178,6 @@ tests:
 - it: should reference an explicit clientSecretName over the global secret
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -221,8 +205,6 @@ tests:
 - it: should realize a grouped SecurityPolicy for each rules host with full OIDC config
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -288,8 +270,6 @@ tests:
 - it: should include annotations on SecurityPolicies
   set:
     global:
-      ingress:
-        enabled: false
       annotations:
         global-annotation: global-value
       gateway:
@@ -319,8 +299,6 @@ tests:
 - it: should render basicAuth (named -security) when enabled without oidc
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -350,8 +328,6 @@ tests:
 - it: should render cors when enabled
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -383,8 +359,6 @@ tests:
 - it: should render an IP allowlist authorization rule
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -414,8 +388,6 @@ tests:
 - it: should compose oidc with cors in a single SecurityPolicy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -445,8 +417,6 @@ tests:
 - it: should add a public SecurityPolicy for cors on the skipAuth route
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -486,8 +456,6 @@ tests:
     namespace: argus-karpenter-lens-rdev
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -532,8 +500,6 @@ tests:
 - it: should omit denyRedirect when disabled and let cookieNames overrides win
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -572,8 +538,6 @@ tests:
 - it: should render apiRoutes as :path matchers after the default denyRedirect headers
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -619,8 +583,6 @@ tests:
 - it: should render only :path matchers when denyRedirect is disabled but apiRoutes are set
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -650,8 +612,6 @@ tests:
 - it: should carry apiRoutes onto the grouped rules-host policy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -687,8 +647,6 @@ tests:
 - it: should fail on an empty apiRoutes path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -710,8 +668,6 @@ tests:
 - it: should fail on a Prefix apiRoutes path without a leading slash
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -733,8 +689,6 @@ tests:
 - it: should fail on a Prefix apiRoutes path of /
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -756,8 +710,6 @@ tests:
 - it: should fail on an unknown apiRoutes matchType
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -780,8 +732,6 @@ tests:
 - it: should allow 13 apiRoutes with default matchers and fail on 14
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -817,8 +767,6 @@ tests:
 - it: should fail on 14 apiRoutes with default matchers enabled
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -853,8 +801,6 @@ tests:
 - it: should allow 16 apiRoutes when default matchers are disabled and fail on 17
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -895,8 +841,6 @@ tests:
 - it: should fail on 17 apiRoutes when default matchers are disabled
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -939,8 +883,6 @@ tests:
     namespace: testns
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -978,8 +920,6 @@ tests:
 - it: should render jwt from remoteJWKSUri, defaulting the issuer to the OIDC issuer
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1018,8 +958,6 @@ tests:
 - it: should use an explicit issuer for a custom authorization server
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1045,8 +983,6 @@ tests:
 - it: should fail when jwt is enabled without a remoteJWKSUri
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1064,8 +1000,6 @@ tests:
 - it: should render both oidc and jwt on one SecurityPolicy when both are enabled
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1103,8 +1037,6 @@ tests:
 - it: should not render jwt on a public (skipAuth) SecurityPolicy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1142,8 +1074,6 @@ tests:
 - it: should render multiple JWT providers when providers list is specified
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1199,8 +1129,6 @@ tests:
 - it: should fail when jwt providers list has a provider missing name
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1221,8 +1149,6 @@ tests:
 - it: should fail when jwt providers list has a provider missing issuer
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1243,8 +1169,6 @@ tests:
 - it: should fail when jwt providers list has a provider missing remoteJWKSUri
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1265,8 +1189,6 @@ tests:
 - it: should fall back to legacy single provider when providers list is empty
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -1297,8 +1219,6 @@ tests:
 - it: should combine oidc with multi-provider jwt in one SecurityPolicy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com

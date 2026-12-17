@@ -6,7 +6,6 @@ tests:
   - it: should carry an annotation set only on a non-primary member
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -37,7 +36,6 @@ tests:
   - it: should let a policy add annotations without redeclaring what it enforces
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
         securityPolicies:
           oidc-protected-default:

@@ -7,8 +7,6 @@ tests:
     template: templates/httproute-https-redirect.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -38,8 +36,6 @@ tests:
     template: templates/httproute.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -53,8 +49,6 @@ tests:
   - it: leaves both untouched when the redirect is disabled
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -74,8 +68,6 @@ tests:
     template: templates/httproute.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -91,8 +83,6 @@ tests:
     template: templates/httproute-https-redirect.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com
@@ -115,8 +105,6 @@ tests:
     template: templates/httproute-https-redirect.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.example.com

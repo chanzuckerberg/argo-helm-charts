@@ -6,7 +6,6 @@ tests:
   - it: should reject a policy name that cannot become a Kubernetes object name
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
         securityPolicies:
           Admin_Okta:
@@ -24,7 +23,6 @@ tests:
   - it: should accept a policy name that is already a DNS-1123 label
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
         securityPolicies:
           admin-okta:

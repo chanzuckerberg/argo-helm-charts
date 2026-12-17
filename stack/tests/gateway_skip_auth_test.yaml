@@ -8,7 +8,6 @@ tests:
     template: gateway-oidc.yaml
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -41,7 +40,6 @@ tests:
     template: gateway-oidc.yaml
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -74,7 +72,6 @@ tests:
     template: gateway-oidc.yaml
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -95,7 +92,6 @@ tests:
     template: gateway-oidc.yaml
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -116,7 +112,6 @@ tests:
     template: gateway-securitypolicy-shared.yaml
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:

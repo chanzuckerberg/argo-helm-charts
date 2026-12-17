@@ -6,8 +6,6 @@ tests:
 - it: should fail when protectedPaths is set with no securityPolicy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -24,8 +22,6 @@ tests:
 - it: should fail when protectedPaths is set with a basicAuth policy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com

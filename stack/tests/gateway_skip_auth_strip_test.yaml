@@ -6,8 +6,6 @@ tests:
 - it: should strip the oauth2-proxy identity headers on the skipAuth public route
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -40,8 +38,6 @@ tests:
 - it: should merge the identity-header strip into operator-set requestHeaders only on the public route
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -85,8 +81,6 @@ tests:
 - it: should also strip the headers a custom policy writes (forwardIDToken header and claimToHeaders)
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -128,8 +122,6 @@ tests:
 - it: should strip Authorization on the public route when the policy forwards the access token
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -153,8 +145,6 @@ tests:
 - it: should keep Authorization on the public route when skipAuthPreserveAuthorization is true but still strip identity headers
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -183,8 +173,6 @@ tests:
 - it: should strip Authorization on the public route when forwardIDToken writes it
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -210,8 +198,6 @@ tests:
 - it: should keep Authorization but still strip identity headers when forwardIDToken writes Authorization and skipAuthPreserveAuthorization is true
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -242,8 +228,6 @@ tests:
 - it: should dedup an operator remove entry against the identity strip case-insensitively
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -274,8 +258,6 @@ tests:
 - it: should fail when requestHeaders.set re-adds a header the public route strips
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -294,8 +276,6 @@ tests:
 - it: should not apply the public-route header guards to a plain OIDC service
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -315,8 +295,6 @@ tests:
 - it: should fail when the SecurityPolicy's identity headers alone exceed the 16-header cap
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -352,8 +330,6 @@ tests:
 - it: should fail with the at-most-N message when identity plus operator removes exceed the cap
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -378,8 +354,6 @@ tests:
 - it: should not strip a forwardIDToken header the policy does not write (enabled false)
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -413,8 +387,6 @@ tests:
 - it: should not strip claimToHeaders targets when jwt is disabled
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -454,8 +426,6 @@ tests:
 - it: should keep Authorization but still strip identity when a claimToHeaders target is Authorization and skipAuthPreserveAuthorization is true
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -492,8 +462,6 @@ tests:
 - it: should count identity independently so an overlapping operator remove is not misattributed
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -532,8 +500,6 @@ tests:
 - it: should strip both oauth2-proxy access-token headers when the policy forwards the access token
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -562,8 +528,6 @@ tests:
 - it: should dedup casing variants within the operator remove list so they do not falsely exceed the 16-header cap
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -601,8 +565,6 @@ tests:
 - it: should strip every header a policy with forwardAccessToken, forwardIDToken and claimToHeaders injects
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -655,8 +617,6 @@ tests:
 - it: should keep the pathRewrite filter, named from the release, on the public route alongside the identity strip
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com

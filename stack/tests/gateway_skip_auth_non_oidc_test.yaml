@@ -6,8 +6,6 @@ tests:
 - it: should render a public route for a basicAuth policy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -50,8 +48,6 @@ tests:
 - it: should render no public route when the service attaches no policy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -74,8 +70,6 @@ tests:
 - it: should render no public route when skipAuth is empty
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -102,8 +96,6 @@ tests:
 - it: should fail when skipAuth is combined with a whole-route redirect
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -131,8 +123,6 @@ tests:
 - it: should still render a redirect route when skipAuth is absent
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com

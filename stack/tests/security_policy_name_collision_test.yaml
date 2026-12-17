@@ -6,7 +6,6 @@ tests:
   - it: should render one policy per host when a named policy spans two hosts
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         app:
@@ -42,7 +41,6 @@ tests:
   - it: should not give the two host policies the same object name
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         app:
@@ -68,7 +66,6 @@ tests:
   - it: should keep one policy for two services sharing a policy on one host
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:

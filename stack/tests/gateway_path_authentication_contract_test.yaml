@@ -6,8 +6,6 @@ tests:
 - it: should protect every gateway.paths entry when authentication is omitted
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -31,8 +29,6 @@ tests:
 - it: should keep gateway.paths protected and render publicPaths separately
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -74,8 +70,6 @@ tests:
 - it: should require an explicit public default before protectedPaths changes routing
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -116,8 +110,6 @@ tests:
 - it: should reject protectedPaths without an explicit public default
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -134,8 +126,6 @@ tests:
 - it: should reject a public default without protectedPaths
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -151,8 +141,6 @@ tests:
 - it: should reject publicPaths and skipAuth together
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -171,8 +159,6 @@ tests:
 - it: should keep skipAuth backward compatible
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -200,8 +186,6 @@ tests:
 - it: should reject protectedPaths outside gateway.authentication rather than ignore it
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -217,8 +201,6 @@ tests:
 - it: should reject a global protectedPaths outside gateway.authentication rather than ignore it
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com

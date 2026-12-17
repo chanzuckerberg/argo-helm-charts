@@ -136,19 +136,6 @@ tests:
           path: spec.json
           pattern: '"refresh":\s*""'
 
-  - it: should render no routing panels for an ingress-only service
-    documentIndex: 0
-    asserts:
-      - notMatchRegex:
-          path: spec.json
-          pattern: 'nginx_ingress_controller'
-      - notMatchRegex:
-          path: spec.json
-          pattern: 'envoy_cluster_upstream_rq'
-      - notMatchRegex:
-          path: spec.json
-          pattern: '"title":\s*"Success %"'
-
   - it: should use envoy metrics instead of nginx for a gateway-routed service
     set:
       services:
@@ -195,8 +182,6 @@ tests:
     set:
       services:
         service1:
-          ingress:
-            enabled: true
           gateway:
             enabled: true
     documentIndex: 0
@@ -208,12 +193,7 @@ tests:
           path: spec.json
           pattern: 'envoy_cluster_upstream_rq_xx'
 
-  - it: should render no routing panels when neither ingress nor gateway is enabled
-    set:
-      services:
-        service1:
-          ingress:
-            enabled: false
+  - it: should render no routing panels when the gateway is not enabled
     documentIndex: 0
     asserts:
       - notMatchRegex:

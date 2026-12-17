@@ -6,7 +6,6 @@ tests:
   - it: should not emit two policies writing the same cookie name on one rule host
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -32,7 +31,6 @@ tests:
   - it: should cover both rule routes on one host with a single policy
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -67,7 +65,6 @@ tests:
   - it: should render one policy for a rule host served by a single service
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
