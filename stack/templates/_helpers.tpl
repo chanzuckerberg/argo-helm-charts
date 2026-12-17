@@ -1408,17 +1408,13 @@ Create the full dashboard data structure as a Helm dictionary and return it as a
       {{- $gwEnabled = true -}}
     {{- end -}}
   {{- end -}}
-  {{- $ingEnabled := $values.ingress.enabled -}}
-  {{- if and $gwEnabled (not (and (hasKey $serviceValues "ingress") (hasKey ($serviceValues.ingress | default dict) "enabled") $serviceValues.ingress.enabled)) -}}
-    {{- $ingEnabled = false -}}
-  {{- end -}}
 {{- with $service -}}
 {{- if .Values.grafanaDashboard.enabled -}}
 {{- $sectionPanelDict := dict "collapsed" false "panels" (list) "title" (printf "Service: %s" $serviceName) "type" "row" "serviceIndex" $idx -}}
 {{- $panels = append $panels $sectionPanelDict -}}
 
-{{- if or $ingEnabled $gwEnabled }}
-{{- $routingArgs := dict "global" $global "service" $service "useIngress" $ingEnabled "useGateway" $gwEnabled -}}
+{{- if $gwEnabled }}
+{{- $routingArgs := dict "global" $global "service" $service "useGateway" $gwEnabled -}}
 {{- $successRatePanelDict := include "stack.grafanaDashboard.charts.serviceSuccessRate" $routingArgs | fromYaml -}}
 {{- $panels = append $panels $successRatePanelDict -}}
 {{- $failureRatePanelDict := include "stack.grafanaDashboard.charts.serviceFailureRate" $routingArgs | fromYaml -}}
@@ -1602,14 +1598,9 @@ Expects a dict with keys: global, service
 {{- define "stack.grafanaDashboard.charts.serviceSuccessRate" -}}
 {{- $global := .global -}}
 {{- $service := .service -}}
-{{- $useIngress := .useIngress -}}
 {{- $useGateway := .useGateway -}}
 {{- $serviceFullname := include "service.fullname" $service -}}
 {{- $targets := list -}}
-{{- if $useIngress -}}
-{{- $q := printf "sum(rate(nginx_ingress_controller_requests{namespace=\"$namespace\", ingress=\"%s\", status=~\"[23]..\"}[5m]))\n/\nsum(rate(nginx_ingress_controller_requests{namespace=\"$namespace\", ingress=\"%s\"}[5m])) * 100" $serviceFullname $serviceFullname -}}
-{{- $targets = append $targets (dict "datasource" (dict "type" "prometheus" "uid" $global.Values.global.grafanaDashboard.datasources.prometheus.uid) "editorMode" "code" "expr" $q "legendFormat" "nginx" "range" true "refId" "A") -}}
-{{- end -}}
 {{- if $useGateway -}}
 {{- $q := printf "sum(rate(envoy_cluster_upstream_rq_xx{container=\"envoy\", envoy_cluster_name=~\"httproute/$namespace/%s(-rule-[0-9]+|-public)?/rule/.*\", envoy_response_code_class=~\"[23]\"}[5m]))\n/\nsum(rate(envoy_cluster_upstream_rq_xx{container=\"envoy\", envoy_cluster_name=~\"httproute/$namespace/%s(-rule-[0-9]+|-public)?/rule/.*\"}[5m])) * 100" $serviceFullname $serviceFullname -}}
 {{- $targets = append $targets (dict "datasource" (dict "type" "prometheus" "uid" $global.Values.global.grafanaDashboard.datasources.prometheus.uid) "editorMode" "code" "expr" $q "legendFormat" "gateway" "range" true "refId" "B") -}}
@@ -1645,14 +1636,9 @@ Expects a dict with keys: global, service
 {{- define "stack.grafanaDashboard.charts.serviceFailureRate" -}}
 {{- $global := .global -}}
 {{- $service := .service -}}
-{{- $useIngress := .useIngress -}}
 {{- $useGateway := .useGateway -}}
 {{- $serviceFullname := include "service.fullname" $service -}}
 {{- $targets := list -}}
-{{- if $useIngress -}}
-{{- $q := printf "sum(rate(nginx_ingress_controller_requests{namespace=\"$namespace\", ingress=\"%s\", status=~\"[45]..\"}[5m])) by (status)\n/ on() group_left\nsum(rate(nginx_ingress_controller_requests{namespace=\"$namespace\", ingress=\"%s\"}[5m])) * 100" $serviceFullname $serviceFullname -}}
-{{- $targets = append $targets (dict "datasource" (dict "type" "prometheus" "uid" $global.Values.global.grafanaDashboard.datasources.prometheus.uid) "editorMode" "code" "expr" $q "legendFormat" "{{status}}" "range" true "refId" "A") -}}
-{{- end -}}
 {{- if $useGateway -}}
 {{- $q := printf "sum(rate(envoy_cluster_upstream_rq_xx{container=\"envoy\", envoy_cluster_name=~\"httproute/$namespace/%s(-rule-[0-9]+|-public)?/rule/.*\", envoy_response_code_class=~\"[45]\"}[5m])) by (envoy_response_code_class)\n/ on() group_left\nsum(rate(envoy_cluster_upstream_rq_xx{container=\"envoy\", envoy_cluster_name=~\"httproute/$namespace/%s(-rule-[0-9]+|-public)?/rule/.*\"}[5m])) * 100" $serviceFullname $serviceFullname -}}
 {{- $targets = append $targets (dict "datasource" (dict "type" "prometheus" "uid" $global.Values.global.grafanaDashboard.datasources.prometheus.uid) "editorMode" "code" "expr" $q "legendFormat" "{{envoy_response_code_class}}xx" "range" true "refId" "B") -}}
@@ -1813,14 +1799,9 @@ Expects a dict with keys: global, service
 {{- define "stack.grafanaDashboard.charts.serviceIngressLatency" -}}
 {{- $global := .global -}}
 {{- $service := .service -}}
-{{- $useIngress := .useIngress -}}
 {{- $useGateway := .useGateway -}}
 {{- $serviceFullname := include "service.fullname" $service -}}
 {{- $targets := list -}}
-{{- if $useIngress -}}
-{{- $q := printf "sum(rate(nginx_ingress_controller_request_duration_seconds_sum{namespace=\"$namespace\", status=\"200\", ingress=\"%s\"}[5m]))\n/\nsum(rate(nginx_ingress_controller_request_duration_seconds_count{namespace=\"$namespace\", status=\"200\", ingress=\"%s\"}[5m]))" $serviceFullname $serviceFullname -}}
-{{- $targets = append $targets (dict "datasource" (dict "type" "prometheus" "uid" $global.Values.global.grafanaDashboard.datasources.prometheus.uid) "editorMode" "code" "expr" $q "legendFormat" "nginx" "range" true "refId" "A") -}}
-{{- end -}}
 {{- if $useGateway -}}
 {{- $q := printf "sum(rate(envoy_cluster_upstream_rq_time_sum{container=\"envoy\", envoy_cluster_name=~\"httproute/$namespace/%s(-rule-[0-9]+|-public)?/rule/.*\"}[5m]))\n/\nsum(rate(envoy_cluster_upstream_rq_time_count{container=\"envoy\", envoy_cluster_name=~\"httproute/$namespace/%s(-rule-[0-9]+|-public)?/rule/.*\"}[5m]))\n/ 1000" $serviceFullname $serviceFullname -}}
 {{- $targets = append $targets (dict "datasource" (dict "type" "prometheus" "uid" $global.Values.global.grafanaDashboard.datasources.prometheus.uid) "editorMode" "code" "expr" $q "legendFormat" "gateway" "range" true "refId" "B") -}}
