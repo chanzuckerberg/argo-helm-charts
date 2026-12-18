@@ -11,7 +11,7 @@ typed_config:
           country: "x-envoy-geoip-country-code"
           city: "x-envoy-geoip-city"
           region: "x-envoy-geoip-region"
-      city_db_path: /etc/envoy/geoip/GeoLite2-Country.mmdb
+      city_db_path: /etc/envoy/geoip/{{ .Values.geoip.databaseFile }}
 {{- end }}
 {{- if .Values.geoip.enabled }}
 ---
