@@ -1,47 +1,46 @@
 {
-  "$id": "argo.helm.charts/argo-workflows-rbac",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
+  "$id": "argo.helm.charts/argo-workflows-rbac",
+  "title": "argo-workflows-rbac",
+  "type": "object",
   "properties": {
     "clusterRole": {
+      "type": "object",
       "properties": {
         "name": {
           "description": "Cluster Role name to create",
           "type": "string"
         },
         "rules": {
+          "type": "array",
           "items": {
+            "type": "object",
             "properties": {
               "apiGroups": {
                 "description": "API groups to apply the rules to",
+                "type": "array",
                 "items": {
                   "type": "string"
-                },
-                "type": "array"
+                }
               },
               "resources": {
                 "description": "Resources to apply the rules to",
+                "type": "array",
                 "items": {
                   "type": "string"
-                },
-                "type": "array"
+                }
               },
               "verbs": {
                 "description": "Verbs to apply the rules to",
+                "type": "array",
                 "items": {
                   "type": "string"
-                },
-                "type": "array"
+                }
               }
-            },
-            "type": "object"
-          },
-          "type": "array"
+            }
+          }
         }
-      },
-      "type": "object"
+      }
     }
-  },
-  "title": "argo-workflows-rbac",
-  "type": "object"
+  }
 }
