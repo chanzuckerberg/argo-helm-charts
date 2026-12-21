@@ -1,6 +1,7 @@
 apiVersion: v2
 name: envoy-gateway-nlb
-description: NLB LoadBalancer Services fronting the Envoy Gateway proxy (external + optional internal)
+description: NLB LoadBalancer Services fronting the Envoy Gateway proxy
+  (external + optional internal)
 type: application
-version: 0.2.0
+version: 0.3.0
 appVersion: "1"
