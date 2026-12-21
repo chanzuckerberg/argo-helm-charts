@@ -45,7 +45,7 @@ geoip:
   response:
     status: 451 # @schema minimum: 400; maximum: 599
     contentType: "text/plain"
-    body: "Access from your country is not permitted"
+    body: "Access from your location is not permitted"
   # Subdivisions to block within an otherwise allowed country: ISO 3166-1 country code to
   # ISO 3166-2 subdivision codes without the country prefix, e.g. UA: ["43", "40"].
   blockedRegions: {} # @schema additionalProperties: true

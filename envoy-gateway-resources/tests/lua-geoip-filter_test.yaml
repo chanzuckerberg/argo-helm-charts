@@ -95,7 +95,7 @@ tests:
     asserts:
       - matchRegex:
           path: data["geoip-filter.lua"]
-          pattern: 'Access from your country is not permitted'
+          pattern: 'Access from your location is not permitted'
 
   - it: should have MaxMind comment in Lua script
     set:
@@ -131,7 +131,7 @@ tests:
           pattern: '"This service is not available in your region"'
       - notMatchRegex:
           path: data["geoip-filter.lua"]
-          pattern: 'Access from your country is not permitted'
+          pattern: 'Access from your location is not permitted'
 
   - it: should escape quotes, backslashes and newlines in the body as a Lua string
     set:
