@@ -1,5 +1,6 @@
 {
   "release-type": "helm",
+  "separate-pull-requests": true,
   "bootstrap-sha": "ad0eb4b2b80970c0bb7fec3fd8fb800fa5f9b47b",
   "pull-request-title-pattern": "chore${scope}: release${component} ${version}",
   "bump-minor-pre-major": true,
@@ -39,8 +40,17 @@
     "argo-project": {
       "package-name": "argo-project"
     },
+    "argo-workflows-rbac": {
+      "package-name": "argo-workflows-rbac"
+    },
     "basic-auth-secret": {
       "package-name": "basic-auth-secret"
+    },
+    "envoy-gateway-nlb": {
+      "package-name": "envoy-gateway-nlb"
+    },
+    "envoy-gateway-resources": {
+      "package-name": "envoy-gateway-resources"
     },
     "prom2parquet": {
       "package-name": "prom2parquet"
@@ -54,8 +64,14 @@
     "karpenter-nodepool": {
       "package-name": "karpenter-nodepool"
     },
+    "loki-monitoring": {
+      "package-name": "loki-monitoring"
+    },
     "ops-telemetry": {
       "package-name": "ops-telemetry"
+    },
+    "restarter": {
+      "package-name": "restarter"
     }
   }
 }
