@@ -39,6 +39,16 @@ autoscaling:
 
 geoip:
   enabled: true
+  countryDatabaseS3Uri: "s3://argus-maxminddb/GeoLite2-Country.mmdb" # @schema pattern: ^s3://[A-Za-z0-9._/-]+\.mmdb$
+  cityDatabaseS3Uri: "s3://argus-maxminddb/GeoIP2-City.mmdb" # @schema pattern: ^s3://[A-Za-z0-9._/-]+\.mmdb$
+  # Status, content type and body returned to a blocked visitor.
+  response:
+    status: 451 # @schema minimum: 400; maximum: 599
+    contentType: "text/plain"
+    body: "Access from your location is not permitted"
+  # Subdivisions to block within an otherwise allowed country: ISO 3166-1 country code to
+  # ISO 3166-2 subdivision codes without the country prefix, e.g. UA: ["43", "40"].
+  blockedRegions: {} # @schema additionalProperties: true
   blockedCountries:
     - "AF"
     - "BY"

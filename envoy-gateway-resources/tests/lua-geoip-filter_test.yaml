@@ -95,7 +95,7 @@ tests:
     asserts:
       - matchRegex:
           path: data["geoip-filter.lua"]
-          pattern: 'Access from your country is not permitted'
+          pattern: 'Access from your location is not permitted'
 
   - it: should have MaxMind comment in Lua script
     set:
@@ -104,3 +104,86 @@ tests:
       - matchRegex:
           path: data["geoip-filter.lua"]
           pattern: 'MaxMind GeoIP Country Blocking Filter'
+
+  - it: should not render region logic when geoip.blockedRegions is empty
+    set:
+      geoip.enabled: true
+    asserts:
+      - notMatchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: 'x-envoy-geoip-region|blocked_regions|region_blocked'
+
+  - it: should render a configured response status, content type and body
+    set:
+      geoip.enabled: true
+      geoip.response.status: 403
+      geoip.response.contentType: text/html; charset=utf-8
+      geoip.response.body: This service is not available in your region
+    asserts:
+      - matchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: '\[":status"\] = "403"'
+      - matchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: '\["content-type"\] = "text/html; charset=utf-8"'
+      - matchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: '"This service is not available in your region"'
+      - notMatchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: 'Access from your location is not permitted'
+
+  - it: should escape quotes, backslashes and newlines in the body as a Lua string
+    set:
+      geoip.enabled: true
+      geoip.response.body: "<p class=\"x\">a\\b</p>\nnext"
+    asserts:
+      - matchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: '"<p class=\\"x\\">a\\\\b</p>\\nnext"'
+
+  - it: should block configured subdivisions when geoip.blockedRegions is set
+    set:
+      geoip.enabled: true
+      geoip.blockedRegions:
+        UA: ["43", "14"]
+    asserts:
+      - matchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: '\["UA"\] = \{\s+\["43"\] = true,\s+\["14"\] = true,'
+      - matchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: 'x-envoy-geoip-region'
+      - matchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: 'local region_blocked = country_code and region and blocked_regions\[country_code\] and blocked_regions\[country_code\]\[region\]'
+      - matchRegex:
+          path: data["geoip-filter.lua"]
+          pattern: 'blocked_countries\[country_code\] or region_blocked then'
+
+  - it: should fail when a geoip.blockedRegions value is not a list
+    set:
+      geoip.enabled: true
+      geoip.blockedRegions:
+        UA: 43
+    asserts:
+      - failedTemplate:
+          errorPattern: 'keys must be uppercase country codes'
+
+  - it: should fail when a geoip.blockedRegions key is not an uppercase country code
+    set:
+      geoip.enabled: true
+      geoip.blockedRegions:
+        ua: ["43"]
+    asserts:
+      - failedTemplate:
+          errorPattern: 'keys must be uppercase country codes'
+
+  - it: should fail when a region code is not a quoted string
+    set:
+      geoip.enabled: true
+      geoip.blockedRegions:
+        UA: [5]
+    asserts:
+      - failedTemplate:
+          errorPattern: 'region codes must be quoted strings'

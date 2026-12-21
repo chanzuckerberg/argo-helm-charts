@@ -1,4 +1,17 @@
+{{- define "envoy-gateway-resources.luaString" -}}
+"{{ . | toString | replace "\\" "\\\\" | replace "\"" "\\\"" | replace "\n" "\\n" | replace "\r" "\\r" }}"
+{{- end -}}
 {{- if .Values.geoip.enabled }}
+{{- range $country, $regions := .Values.geoip.blockedRegions }}
+{{- if not (and (regexMatch "^[A-Z]{2}$" $country) (kindIs "slice" $regions)) }}
+{{- fail (printf "geoip.blockedRegions.%s: keys must be uppercase country codes mapping to a list of region codes" $country) }}
+{{- end }}
+{{- range $regions }}
+{{- if not (and (kindIs "string" .) (regexMatch "^[A-Z0-9]{1,3}$" .)) }}
+{{- fail (printf "geoip.blockedRegions.%s: region codes must be quoted strings like \"43\", got %v" $country .) }}
+{{- end }}
+{{- end }}
+{{- end }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -8,7 +21,7 @@ data:
   geoip-filter.lua: |
     -- MaxMind GeoIP Country Blocking Filter
     -- Checks x-envoy-geoip-country-code header set by GeoIP filter
-    -- Returns HTTP 451 for blocked countries
+    -- Returns HTTP {{ .Values.geoip.response.status }} for blocked countries
 
     function envoy_on_request(request_handle)
       -- List of blocked country codes (ISO 3166-1 alpha-2)
@@ -17,18 +30,35 @@ data:
         ["{{ . }}"] = true,
       {{- end }}
       }
+      {{- if .Values.geoip.blockedRegions }}
+
+      -- Blocked subdivisions per country (ISO 3166-2 codes without the country prefix)
+      local blocked_regions = {
+      {{- range $country, $regions := .Values.geoip.blockedRegions }}
+        ["{{ $country }}"] = {
+        {{- range $regions }}
+          ["{{ . }}"] = true,
+        {{- end }}
+        },
+      {{- end }}
+      }
+      {{- end }}
 
       -- Get country code from GeoIP filter header
       local country_code = request_handle:headers():get("x-envoy-geoip-country-code")
+      {{- if .Values.geoip.blockedRegions }}
+      local region = request_handle:headers():get("x-envoy-geoip-region")
+      local region_blocked = country_code and region and blocked_regions[country_code] and blocked_regions[country_code][region]
+      {{- end }}
 
-      -- If country code exists and is blocked, return 451
-      if country_code and blocked_countries[country_code] then
+      -- If country code exists and is blocked, return {{ .Values.geoip.response.status }}
+      if country_code and blocked_countries[country_code]{{ if .Values.geoip.blockedRegions }} or region_blocked{{ end }} then
         request_handle:respond(
           {
-            [":status"] = "451",
-            ["content-type"] = "text/plain"
+            [":status"] = "{{ .Values.geoip.response.status }}",
+            ["content-type"] = {{ include "envoy-gateway-resources.luaString" .Values.geoip.response.contentType }}
           },
-          "Access from your country is not permitted"
+          {{ include "envoy-gateway-resources.luaString" .Values.geoip.response.body }}
         )
       end
     end

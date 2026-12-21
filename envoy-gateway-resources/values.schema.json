@@ -67,8 +67,36 @@
             "type": "string"
           }
         },
+        "blockedRegions": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "cityDatabaseS3Uri": {
+          "type": "string",
+          "pattern": "^s3://[A-Za-z0-9._/-]+\\.mmdb$"
+        },
+        "countryDatabaseS3Uri": {
+          "type": "string",
+          "pattern": "^s3://[A-Za-z0-9._/-]+\\.mmdb$"
+        },
         "enabled": {
           "type": "boolean"
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "contentType": {
+              "type": "string"
+            },
+            "status": {
+              "type": "integer",
+              "maximum": 599,
+              "minimum": 400
+            }
+          }
         }
       }
     },
