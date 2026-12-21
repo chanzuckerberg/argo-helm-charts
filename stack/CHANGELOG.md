@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.72.1](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.72.0...stack-v2.72.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **stack:** drop the nginx targets from the service dashboard ([#668](https://github.com/chanzuckerberg/argo-helm-charts/issues/668)) ([ded6fc0](https://github.com/chanzuckerberg/argo-helm-charts/commit/ded6fc05368d9a185f1a74f670f990c9615bc005))
+
 ## [2.72.0](https://github.com/chanzuckerberg/argo-helm-charts/compare/stack-v2.71.0...stack-v2.72.0) (2026-12-16)
 
 
