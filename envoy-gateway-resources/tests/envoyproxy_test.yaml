@@ -225,13 +225,16 @@ tests:
           path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[1]
           value: -c
 
-  - it: should download from correct S3 path
+  - it: should download both GeoIP databases from the correct S3 paths
     set:
       geoip.enabled: true
     asserts:
       - matchRegex:
           path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[2]
           pattern: 's3://argus-maxminddb/GeoLite2-Country.mmdb'
+      - matchRegex:
+          path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[2]
+          pattern: 's3://argus-maxminddb/GeoIP2-City.mmdb'
 
   - it: should create directory in init container
     set:
