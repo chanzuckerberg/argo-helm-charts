@@ -11,9 +11,9 @@
   "grafana-alloy": "0.14.0",
   "karpenter-nodepool": "0.1.0",
   "ops-telemetry": "0.3.0",
-  "argo-workflows-rbac": "0.0.1",
-  "envoy-gateway-nlb": "0.2.0",
+  "argo-workflows-rbac": "0.0.2",
+  "envoy-gateway-nlb": "0.3.0",
   "envoy-gateway-resources": "0.5.0",
   "loki-monitoring": "0.1.1",
-  "restarter": "0.1.0"
+  "restarter": "0.1.1"
 }
