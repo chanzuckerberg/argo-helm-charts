@@ -9,34 +9,8 @@ Expand the name of the chart.
 {{- .Values.name | trunc 63 | trimSuffix "-" }}
 {{- end -}}
 
-{{- define "service.backend.name.ingress" -}}
-{{- if .Values.ingress.oidcProtected -}}
-{{- include "oidcProxy.name" . }}
-{{- else }}
-{{- include "service.fullname" . }}
-{{- end -}}
-{{- end -}}
-
-{{- define "service.backend.port.ingress" -}}
-{{- if .Values.ingress.oidcProtected -}}
-{{- include "oidcProxy.port" . }}
-{{- else }}
-{{- .Values.service.port | int }}
-{{- end -}}
-{{- end -}}
-
-{{- define "service.backend" -}}
-name: {{ include "service.backend.name.ingress" . }}
-port:
-    number: {{ include "service.backend.port.ingress" . }}
-{{- end -}}
-
 {{- define "service.backend.name" -}}
-{{- if or .Values.ingress.oidcProtected .Values.gateway.oidcProtected -}}
-{{- include "oidcProxy.name" . }}
-{{- else }}
 {{- include "service.fullname" . }}
-{{- end -}}
 {{- end -}}
 
 {{- define "service.backend.useBackendResource" -}}
@@ -72,11 +46,7 @@ port:
 {{- end -}}
 
 {{- define "service.backend.port" -}}
-{{- if or .Values.ingress.oidcProtected .Values.gateway.oidcProtected -}}
-{{- include "oidcProxy.port" . }}
-{{- else }}
 {{- .Values.service.port | int }}
-{{- end -}}
 {{- end -}}
 
 
@@ -97,15 +67,6 @@ If release name contains chart name it will be used as a full name.
 {{- end }}
 {{- end }}
 {{- end }}
-
-
-{{- define "certManagerAnnotations" -}}
-cert-manager.io/cluster-issuer: letsencrypt-prod
-cert-manager.io/private-key-algorithm: RSA
-cert-manager.io/private-key-size: '4096'
-external-dns.alpha.kubernetes.io/exclude: "false"
-external-dns.alpha.kubernetes.io/target: "access.{{ include "clusterBaseDomain" . }}"
-{{- end -}}
 
 
 {{- define "service.fullname" -}}
@@ -301,105 +262,6 @@ Container probes cannot have both httpGet and tcpSocket fields, so we use omit t
 {{- end }}
 {{- end }}
 
-{{- define "baseDomain" -}}
-{{- $splits := (splitList "." .Values.ingress.host) }}
-{{- $last := $splits | last }}
-{{- $secondLast := $splits | initial | last }}
-{{- printf "%s.%s" $secondLast $last -}}
-{{- end -}}
-
-{{- define "clusterBaseDomain" -}}
-{{ splitList "." .Values.ingress.host | rest | join "." }} 
-{{- end -}}
-
-{{- define "oidcProxy.name" -}}
-{{ include "stack.fullname" . | lower }}-oidc-proxy
-{{- end -}}
-
-{{- define "oidcProxy.port" -}}
-{{ .Values.oidcProxy.port | default 4180 | int  }}
-{{- end }}
-
-{{- define "oidcProxy.labels" -}}
-{{- include "oidcProxy.selectorLabels" . }}
-k8s-app:  {{ include "oidcProxy.name" . }}
-{{- end }}
-
-{{- define "oidcProxy.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "oidcProxy.name" . }}
-app.kubernetes.io/instance: {{ .Release.Name }}
-{{- end }}
-
-{{- define "oidcProxy.envFrom" -}}
-{{- $envFrom := list -}}
-{{- with fromYaml (include "service.configuration" .) -}}
-{{- $envFrom = concat $envFrom (default (list) .envFrom) -}}
-{{- end -}}
-{{- $envFrom = concat $envFrom (default (list) .Values.oidcProxy.additionalSecrets) -}}
-{{- toYaml $envFrom -}}
-{{- end -}}
-
-{{- define "oidcProxy.authDomain" -}}
-{{ .Values.ingress.host }}
-{{- end -}}
-
-{{- define "ingress.servedHosts" -}}
-{{- $v := .Values -}}
-{{- $hosts := list $v.ingress.host -}}
-{{- range $v.ingress.rules -}}
-  {{- $hosts = append $hosts (.host | default $v.ingress.host) -}}
-{{- end -}}
-{{- toJson ($hosts | uniq) -}}
-{{- end -}}
-
-{{- define "validate.gatewayIngressCoexistence" -}}
-{{- $ := .ctx -}}
-{{- if and $.Values.gateway.enabled $.Values.ingress.enabled -}}
-  {{- $v := $.Values -}}
-  {{- $gatewayOidc := eq (include "securityPolicy.isOidc" (dict "root" .root "name" .name)) "true" -}}
-  {{- $owner := $v.gateway.dnsOwner | default "ingress" -}}
-  {{- if not (or (eq $owner "ingress") (eq $owner "gateway")) -}}
-    {{- fail (printf "gateway.dnsOwner must be \"ingress\" or \"gateway\" when ingress and gateway are both enabled (got %q). Coexistence renders both routing modes and external-dns publishes only the dnsOwner side. Flip it to \"gateway\" to move DNS to the Envoy gateway NLB." $owner) -}}
-  {{- end -}}
-  {{- if and $gatewayOidc (not $v.ingress.oidcProtected) -}}
-    {{- fail "an OIDC gateway.securityPolicy requires ingress.oidcProtected during coexistence: the still-serving nginx Ingress would expose the app without authentication. Set ingress.oidcProtected: true or disable the ingress." -}}
-  {{- end -}}
-  {{- if eq $owner "gateway" -}}
-    {{- if $v.gateway.tlsPassthrough.enabled -}}
-      {{- fail "gateway.dnsOwner: gateway cannot be combined with gateway.tlsPassthrough.enabled during coexistence: a TLSRoute is not an external-dns source, so excluding the Ingress would delete the host's DNS record." -}}
-    {{- end -}}
-    {{- $gwHosts := list $v.gateway.host -}}
-    {{- range $v.gateway.rules -}}
-      {{- $gwHosts = append $gwHosts .host -}}
-    {{- end -}}
-    {{- $missing := list -}}
-    {{- range (fromJsonArray (include "ingress.servedHosts" $)) -}}
-      {{- if not (has . $gwHosts) -}}
-        {{- $missing = append $missing . -}}
-      {{- end -}}
-    {{- end -}}
-    {{- if gt (len $missing) 0 -}}
-      {{- fail (printf "gateway.dnsOwner: gateway would strip DNS for ingress hosts the gateway does not serve: %s. Add matching gateway.rules entries (or drop the ingress rules) before flipping." (join ", " $missing)) -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- end -}}
-
-{{- define "gateway.coexistDnsAnnotations" -}}
-{{- $v := .root.Values -}}
-{{- if and $v.gateway.enabled $v.ingress.enabled (eq ($v.gateway.dnsOwner | default "ingress") "ingress") -}}
-{{- if has .host (fromJsonArray (include "ingress.servedHosts" .root)) -}}
-external-dns.alpha.kubernetes.io/exclude: "true"
-{{- end -}}
-{{- end -}}
-{{- end -}}
-
-{{- define "ingress.coexistDnsAnnotations" -}}
-{{- if and .Values.gateway.enabled .Values.ingress.enabled (eq (.Values.gateway.dnsOwner | default "ingress") "gateway") -}}
-external-dns.alpha.kubernetes.io/exclude: "true"
-{{- end -}}
-{{- end -}}
-
 {{/*
 Validate that each gateway rule has a host specified
 */}}
@@ -536,21 +398,6 @@ auth mechanisms; combining them is unsupported.
 {{- end -}}
 
 {{/*
-Gateway-only service whose HTTPRoute would target an oauth2-proxy that is not deployed.
-Scoped to the post-cutover shape, where no Ingress remains to justify the proxy.
-*/}}
-{{- define "validate.oidcProxyBackendExists" -}}
-{{- $ := .ctx -}}
-{{- $v := $.Values -}}
-{{- $gatewayOidc := eq (include "securityPolicy.isOidc" (dict "root" .root "name" .name)) "true" -}}
-{{- if and $v.gateway.enabled (not $v.ingress.enabled) (not ($v.oidcProxy).enabled) (not $gatewayOidc) (not ($v.gateway.tlsPassthrough).enabled) -}}
-  {{- if or $v.ingress.oidcProtected $v.gateway.oidcProtected -}}
-    {{- fail (printf "service %q renders an HTTPRoute whose backend is the oauth2-proxy, but the Ingress is gone and global.oidcProxy.enabled is false, so that Service does not exist and the route answers 5xx. Note ingress.oidcProtected selects the proxy for gateway routes too, so removing an ingress block that set it to false is enough to cause this. Set oidcProtected: false on the service, or protect it with an OIDC gateway.securityPolicy." .name) -}}
-  {{- end -}}
-{{- end -}}
-{{- end -}}
-
-{{/*
 Whether the service needs a SecurityPolicy (any of oidc, basicAuth, cors, ipAllowList).
 Returns "true"/"" .
 */}}
@@ -575,7 +422,6 @@ Returns "true"/"" .
     {{- $endpoint := dict
           "agentEndpoint" true
           "agentName" $name
-          "ingress" (dict "enabled" false)
           "service" (deepCopy ($workload.service | default dict))
           "gateway" (deepCopy ($workload.gateway | default dict)) -}}
     {{- if $workload.annotations -}}
@@ -589,8 +435,8 @@ Returns "true"/"" .
 
 {{/*
 Merged per-service context, mirroring the preamble each gateway template applies:
-global values overlaid with the service block, plus the ingress/gateway
-auto-enable and auto-disable rules. Takes (dict "root" $ "name" <serviceName>).
+global values overlaid with the service block, plus the gateway
+auto-enable rule. Takes (dict "root" $ "name" <serviceName>).
 */}}
 {{- define "service.context" -}}
 {{- $root := .root -}}
@@ -603,11 +449,6 @@ auto-enable and auto-disable rules. Takes (dict "root" $ "name" <serviceName>).
   {{- $hasGatewayKeys := include "gateway.hasConfigKeys" (dict "Values" (dict "gateway" ($serviceValues.gateway | default dict))) -}}
   {{- if and $hasGatewayKeys (not (and (hasKey $serviceValues.gateway "enabled") (eq $serviceValues.gateway.enabled false))) -}}
     {{- $_ := set $values.gateway "enabled" true -}}
-  {{- end -}}
-{{- end -}}
-{{- if and (hasKey $serviceValues "ingress") (hasKey $serviceValues.ingress "enabled") $serviceValues.ingress.enabled -}}
-  {{- if not (and (hasKey $serviceValues "gateway") (or (hasKey $serviceValues.gateway "enabled") (hasKey $serviceValues.gateway "dnsOwner"))) -}}
-    {{- $_ := set $values "gateway" (mergeOverwrite (default dict $values.gateway) (dict "enabled" false)) -}}
   {{- end -}}
 {{- end -}}
 {{- $values | toYaml -}}
@@ -876,6 +717,17 @@ ignore it. Takes (dict "root" $ "name" <serviceName>).
 */}}
 {{- define "securityPolicy.validateRemovedGlobalKeys" -}}
 {{- $root := .root -}}
+{{- if hasKey ($root.Values.global.gateway | default dict) "dnsOwner" -}}
+  {{- fail "global.gateway.dnsOwner was removed with the nginx Ingress. The gateway always owns DNS, so delete the key." -}}
+{{- end -}}
+{{- if hasKey $root.Values.global "oidcProxy" -}}
+  {{- fail "global.oidcProxy was removed with the nginx Ingress. Protect services with an OIDC global.securityPolicies entry and gateway.securityPolicy." -}}
+{{- end -}}
+{{- range $k, $_ := ($root.Values.global.ingress | default dict) -}}
+  {{- if ne $k "host" -}}
+    {{- fail (printf "global.ingress.%s was removed with the nginx Ingress. Only the host that Argus injects is still accepted. Route traffic with global.gateway and per-service gateway." $k) -}}
+  {{- end -}}
+{{- end -}}
 {{- if hasKey $root.Values.global "oidcProxyGateway" -}}
   {{- fail "global.oidcProxyGateway was removed in stack 2.55.0. Move it under global.securityPolicies.<name>.oidc and attach it with gateway.securityPolicy on each service that should share that session." -}}
 {{- end -}}
@@ -890,6 +742,12 @@ ignore it. Takes (dict "root" $ "name" <serviceName>).
 {{- $root := .root -}}
 {{- $sv := index (fromYaml (include "stack.networkEndpoints" $root)) .name -}}
 {{- $g := ($sv.gateway | default dict) -}}
+{{- if hasKey $g "dnsOwner" -}}
+  {{- fail (printf "service %q sets gateway.dnsOwner, which was removed with the nginx Ingress. The gateway always owns DNS, so delete the key." $.name) -}}
+{{- end -}}
+{{- if hasKey $sv "ingress" -}}
+  {{- fail (printf "service %q sets ingress, which was removed with the nginx Ingress. Route it with gateway." $.name) -}}
+{{- end -}}
 {{- range $k := (list "oidcProtected" "cors" "ipAllowList" "basicAuth" "jwt") -}}
   {{- if hasKey $g $k -}}
     {{- fail (printf "service %q sets gateway.%s, which was removed in stack 2.55.0. Move it into a global.securityPolicies entry and attach it with gateway.securityPolicy. See https://chanzuckerberg.github.io/argus/configuration/security/stack_auth.html." $.name $k) -}}
@@ -1380,7 +1238,7 @@ Returns: "true" if any gateway.* keys exist (excluding just "enabled")
 */}}
 {{- define "gateway.hasConfigKeys" -}}
 {{- if .Values.gateway -}}
-  {{- $gatewayKeys := keys (omit .Values.gateway "enabled" "dnsOwner") -}}
+  {{- $gatewayKeys := keys (omit .Values.gateway "enabled") -}}
   {{- if gt (len $gatewayKeys) 0 -}}true{{- end -}}
 {{- end -}}
 {{- end -}}
@@ -2318,11 +2176,8 @@ PathPrefix
 {{- if and $g.enabled (ne (include "securityPolicy.isOidc" (dict "root" $root "name" $name)) "true") -}}
 {{- fail (printf "service %s sets gateway.authentication.default to public but its gateway.securityPolicy is not an OIDC policy. Set one, or use the protected default." $name) -}}
 {{- end -}}
-{{- if and .Values.ingress.enabled (not .Values.ingress.oidcProtected) -}}
-{{- fail (printf "service %s sets gateway.authentication.default to public but renders an nginx Ingress with ingress.oidcProtected false, so protectedPaths are served without authentication there. Set oidcProtected true and list public prefixes in oidcProxy.skipAuth, or use the protected default." $name) -}}
-{{- end -}}
 {{- if not $g.enabled -}}
-{{- fail (printf "service %s sets gateway.authentication.default to public but its gateway is disabled, so no Envoy routes render. Set gateway.dnsOwner or gateway.enabled true, or use the protected default." $name) -}}
+{{- fail (printf "service %s sets gateway.authentication.default to public but its gateway is disabled, so no Envoy routes render. Set gateway.enabled true, or use the protected default." $name) -}}
 {{- end -}}
 {{- end -}}
 {{- end -}}

@@ -8,8 +8,6 @@ tests:
     template: tlsroute.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -23,8 +21,6 @@ tests:
     template: tlsroute.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: passthrough.example.com
@@ -76,8 +72,6 @@ tests:
     template: tlsroute.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: passthrough.example.com
@@ -96,8 +90,6 @@ tests:
     template: httproute.yaml
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: passthrough.example.com

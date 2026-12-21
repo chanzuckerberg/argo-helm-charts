@@ -6,8 +6,6 @@ tests:
 - it: should not create resources when gateway.enabled=false
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: false
         securityPolicy: oidc-protected-default
@@ -19,8 +17,6 @@ tests:
 - it: should not create resources when oidcProtected=false
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
     services:
@@ -31,8 +27,6 @@ tests:
 - it: should create the primary HTTPRoute (SecurityPolicy is in gateway-securitypolicy.yaml)
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -66,8 +60,6 @@ tests:
   set:
     global:
       fullnameOverride: myapp
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -108,8 +100,6 @@ tests:
 - it: should create public HTTPRoute for skipAuth paths with all hostnames
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -166,8 +156,6 @@ tests:
 - it: should not inject a root path when a single non-root path defines the base path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -195,8 +183,6 @@ tests:
 - it: should not add default root path when root path already exists
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -224,8 +210,6 @@ tests:
 - it: should not add default root path when a path prefix already covers the oauth2 callback
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -265,8 +249,6 @@ tests:
 - it: should use the first non-root Prefix path as base when multiple paths are configured
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -296,8 +278,6 @@ tests:
 - it: should use the first non-root Prefix path as base across multiple paths without explicit config
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -327,8 +307,6 @@ tests:
 - it: should not add default root path when an exact oauth2 callback path is configured
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -356,8 +334,6 @@ tests:
 - it: should attach the primary HTTPRoute to the vanity ListenerSet when vanity is enabled
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -383,8 +359,6 @@ tests:
 - it: should attach the public skipAuth HTTPRoute to a per-rule vanity ListenerSet
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -430,8 +404,6 @@ tests:
 - it: should attach the public skipAuth HTTPRoute to the vanity ListenerSet when vanity is enabled
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -473,8 +445,6 @@ tests:
 - it: should attach to the shared gateway when vanity is disabled
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com
@@ -499,8 +469,6 @@ tests:
 - it: should include service labels on the HTTPRoutes
   set:
     global:
-      ingress:
-        enabled: false
       argusMetadata:
         envName: production
       gateway:
@@ -529,8 +497,6 @@ tests:
 - it: should carry the HSTS filter and rule timeouts on the public skipAuth HTTPRoute
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.com

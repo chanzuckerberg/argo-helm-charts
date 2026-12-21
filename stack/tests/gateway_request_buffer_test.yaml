@@ -6,8 +6,6 @@ tests:
   - it: should render a requestBuffer limit as the only BackendTrafficPolicy field
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -38,8 +36,6 @@ tests:
   - it: should target the service HTTPRoute
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -63,8 +59,6 @@ tests:
   - it: should render a requestBuffer limit alongside a rate limit
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -91,8 +85,6 @@ tests:
   - it: should cover every extra rule host with its own policy
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -121,8 +113,6 @@ tests:
   - it: should cap the skipAuth public route so an exempt path cannot bypass the limit
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -162,8 +152,6 @@ tests:
   - it: should cap the public route on every extra rule host too
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -211,8 +199,6 @@ tests:
   - it: should render no public policy when skipAuth has no security policy to be exempt from
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -237,8 +223,6 @@ tests:
   - it: should render no policy when requestBuffer is disabled
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -255,8 +239,6 @@ tests:
   - it: should fail when requestBuffer is enabled without a limit
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com

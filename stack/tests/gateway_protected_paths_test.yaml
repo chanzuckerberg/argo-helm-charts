@@ -6,8 +6,6 @@ tests:
 - it: should split the routes, gateway.paths on -public and protectedPaths plus the OIDC callback and logout on the protected route
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -102,8 +100,6 @@ tests:
 - it: should preserve protected-by-default behavior when authentication is omitted
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -120,8 +116,6 @@ tests:
 - it: should fail when protectedPaths and skipAuth are both set
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -142,8 +136,6 @@ tests:
 - it: should fail when protectedPaths is combined with gateway.rules
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -163,8 +155,6 @@ tests:
 - it: should fail on a path that does not start with a slash
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -182,8 +172,6 @@ tests:
 - it: should fail on a path of /
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -201,8 +189,6 @@ tests:
 - it: should fail when a gateway.paths entry lies within a protected prefix (would be served unauthenticated)
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -225,8 +211,6 @@ tests:
 - it: should fail when a protected path is outside every gateway.paths prefix
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -247,8 +231,6 @@ tests:
 - it: should fail on a trailing slash, which names the same prefix twice
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -266,8 +248,6 @@ tests:
 - it: should fail on surrounding whitespace
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -285,8 +265,6 @@ tests:
 - it: should accept a protected path under a non-root gateway.paths prefix and keep other prefixes open
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -325,8 +303,6 @@ tests:
 - it: should fail when a gateway.paths entry collides with the auto-added OIDC callback or logout path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -349,8 +325,6 @@ tests:
 - it: should merge the identity-header strip into operator-set requestHeaders on the public route
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -397,8 +371,6 @@ tests:
 - it: should put both routes on the vanity ListenerSet
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.org
@@ -424,8 +396,6 @@ tests:
 - it: should honour a service-level protectedPaths and auto-enable the gateway
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         host: app.example.com
         securityPolicy: oidc-protected-default
@@ -451,8 +421,6 @@ tests:
 - it: should also strip the headers a custom policy writes (forwardIDToken header and claimToHeaders)
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -497,8 +465,6 @@ tests:
 - it: should carry a gateway.paths weight onto the public route
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -522,8 +488,6 @@ tests:
 - it: should name the missing path and the service for an empty entry
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -541,8 +505,6 @@ tests:
 - it: should fail on a dot segment in a protected path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -560,8 +522,6 @@ tests:
 - it: should fail when the protected route would exceed 16 rules
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -593,8 +553,6 @@ tests:
 - it: should fail when requestHeaders.set re-adds a header the public route strips
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -616,8 +574,6 @@ tests:
 - it: should reject a percent-encoded protected path (Envoy decodes before matching)
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -635,8 +591,6 @@ tests:
 - it: should fail when a custom logoutPath would be rejected by the HTTPRoute API
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -661,8 +615,6 @@ tests:
 - it: should not apply the public-route header guards to a plain OIDC service
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -682,8 +634,6 @@ tests:
 - it: should fail protectedPaths with tlsPassthrough
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -703,8 +653,6 @@ tests:
 - it: should render a protected path listed twice in different case once
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -729,8 +677,6 @@ tests:
 - it: should fail when a base path pushes an auto rule past the 1024-character limit
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -753,8 +699,6 @@ tests:
 - it: should strip Authorization on the public route when the policy forwards the access token
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -781,8 +725,6 @@ tests:
 - it: should fail when a public gateway.paths entry contains a matrix parameter, which the guard routes to the protected side
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -805,8 +747,6 @@ tests:
 - it: should fail when a protected path is the OIDC logout path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -824,8 +764,6 @@ tests:
 - it: should fail on a public gateway.paths value with leading whitespace that YAML would strip into a shadowing Exact route
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -848,8 +786,6 @@ tests:
 - it: should fail unconditionally when the OIDC callback base path carries whitespace, even with an empty logout path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -876,8 +812,6 @@ tests:
 - it: should fail on a public gateway.paths value with a YAML comment that normalises into a shadowing route
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -900,8 +834,6 @@ tests:
 - it: should fail on an unknown protectedPaths key
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -920,8 +852,6 @@ tests:
 - it: should fail when a public gateway.paths entry contains a percent-encoded slash
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -942,8 +872,6 @@ tests:
 - it: should fail when a public gateway.paths entry contains a double slash
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -966,8 +894,6 @@ tests:
 - it: should render a long prefix whose match stays under the 1024-character limit
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -989,8 +915,6 @@ tests:
 - it: should keep Authorization on the public route when skipAuthPreserveAuthorization is true but still strip identity headers
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1022,8 +946,6 @@ tests:
 - it: should fail when protectedPaths is set at the global level
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1204,8 +1126,6 @@ tests:
 - it: should fail when the OIDC callback base path contains a dot segment
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1232,8 +1152,6 @@ tests:
 - it: should fail when a custom logoutPath contains a dot segment
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1258,8 +1176,6 @@ tests:
 - it: should fail on a gateway.paths entry that does not start with a slash
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1284,8 +1200,6 @@ tests:
 - it: should fail when a gateway.paths entry is a RegularExpression, which would outrank the protected prefix
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1307,8 +1221,6 @@ tests:
 - it: should fail protectedPaths with gateway.redirect.enabled
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1331,8 +1243,6 @@ tests:
 - it: should match a protected path as a native PathPrefix when caseSensitive is true
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1368,8 +1278,6 @@ tests:
 - it: should fail when a public gateway.paths entry differs from a protected prefix only by case
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1390,8 +1298,6 @@ tests:
 - it: should allow a public gateway.paths entry that differs only by case from a caseSensitive protected prefix
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1417,8 +1323,6 @@ tests:
 - it: should fail when the same prefix appears in different case with different caseSensitive settings
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1438,8 +1342,6 @@ tests:
 - it: should keep two case-sensitive prefixes that differ only by case
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1466,8 +1368,6 @@ tests:
 - it: should fail when a prefix renders a match longer than the 1024-character limit
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1485,8 +1385,6 @@ tests:
 - it: should keep an Exact gateway.paths entry Exact on the public remainder
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1512,8 +1410,6 @@ tests:
 - it: should name the callback when a protected path is the OIDC callback path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1531,8 +1427,6 @@ tests:
 - it: should fail when a public Exact entry contains a percent-encoded octet
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1554,8 +1448,6 @@ tests:
 - it: should fail on a semicolon inside a protected prefix
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1573,8 +1465,6 @@ tests:
 - it: should fail when another service routes the same host
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1599,8 +1489,6 @@ tests:
 - it: should fail when another service reaches this host through a gateway.rules entry
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
     services:
@@ -1630,8 +1518,6 @@ tests:
 - it: should allow another service on a different host
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
     services:
@@ -1657,8 +1543,6 @@ tests:
 - it: should fail protectedPaths with gateway.pathRewrite, which could rewrite a public request onto a protected path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1681,8 +1565,6 @@ tests:
 - it: should fail when an oidc.apiRoutes path lies outside every protected prefix
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1707,8 +1589,6 @@ tests:
 - it: should accept an oidc.apiRoutes path under a protected prefix
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1733,8 +1613,6 @@ tests:
 - it: should fail when an oidc.apiRoutes entry is a RegularExpression
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1760,8 +1638,6 @@ tests:
 - it: should fail when an oidc.apiRoutes path differs in case from a caseSensitive protected prefix
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1787,8 +1663,6 @@ tests:
 - it: should fail when another service claims this host as a vanity hostname
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
     services:
@@ -1817,8 +1691,6 @@ tests:
 - it: should accept an oidc.apiRoutes matcher that carries a query string under a protected prefix
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1844,8 +1716,6 @@ tests:
 - it: should ignore a sibling's disabled vanity hostname that equals this host
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
     services:
@@ -1874,8 +1744,6 @@ tests:
 - it: should fail when the protected route would render exactly 17 rules
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1906,8 +1774,6 @@ tests:
 - it: should fail on a single-dot segment inside a protected path
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1925,8 +1791,6 @@ tests:
 - it: should fail on a protected path ending in a dot segment
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -1944,8 +1808,6 @@ tests:
 - it: should fail on a protected path ending in a parent segment
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com

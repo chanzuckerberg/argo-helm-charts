@@ -10,8 +10,6 @@ tests:
   set:
     global:
       fullnameOverride: kong
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -43,8 +41,6 @@ tests:
   set:
     global:
       fullnameOverride: kong
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -71,8 +67,6 @@ tests:
   set:
     global:
       fullnameOverride: kong
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -97,8 +91,6 @@ tests:
   set:
     global:
       nameOverride: web
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -124,8 +116,6 @@ tests:
   set:
     global:
       nameOverride: web
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -151,8 +141,6 @@ tests:
   template: listenerset.yaml
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -179,8 +167,6 @@ tests:
   set:
     global:
       fullnameOverride: kong
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: api.example.org
@@ -216,8 +202,6 @@ tests:
   set:
     global:
       fullnameOverride: kong
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -252,8 +236,6 @@ tests:
   set:
     global:
       fullnameOverride: kong
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team
@@ -296,8 +278,6 @@ tests:
   template: httproute.yaml
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: pet.dev-biohub.dev.czi.team

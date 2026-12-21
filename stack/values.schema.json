@@ -294,7 +294,7 @@
                   ]
                 },
                 "protectedPaths": {
-                  "description": "OIDC-protected prefixes when default is explicitly public. Set per service, never globally. Requires an OIDC gateway.securityPolicy, and the service must be the only one on its host. Listed prefixes render on the policy-protected HTTPRoute together with the OIDC callback and logout paths, which sit under the first non-root Prefix of gateway.paths. The gateway.paths routing envelope renders on the policy-less public HTTPRoute and strips the identity headers the policy would inject. Each prefix matches case-insensitively on a whole segment, so /admin covers /admin/x and /Admin but not /administrator or /admin.json. caseSensitive true matches the exact spelling only. Any request on the host whose path contains a semicolon or a percent-encoded octet goes to the protected route. Each path starts with /, is not /, has no trailing slash and lies under a Prefix entry of gateway.paths. No gateway.paths entry may equal or lie within a prefix, contain a semicolon or percent sign, or be a RegularExpression. An oidc.apiRoutes path must lie under a prefix. Mutually exclusive with publicPaths, skipAuth, gateway.rules, gateway.redirect, gateway.pathRewrite and tlsPassthrough. Prefixes plus the automatic callback, guard and logout rules share the 16-rule HTTPRoute limit, and each rendered match stays within 1024 characters. No effect on an nginx Ingress: a service rendering one must keep the gateway enabled, set ingress.oidcProtected true and list its public prefixes in oidcProxy.skipAuth",
+                  "description": "OIDC-protected prefixes when default is explicitly public. Set per service, never globally. Requires an OIDC gateway.securityPolicy, and the service must be the only one on its host. Listed prefixes render on the policy-protected HTTPRoute together with the OIDC callback and logout paths, which sit under the first non-root Prefix of gateway.paths. The gateway.paths routing envelope renders on the policy-less public HTTPRoute and strips the identity headers the policy would inject. Each prefix matches case-insensitively on a whole segment, so /admin covers /admin/x and /Admin but not /administrator or /admin.json. caseSensitive true matches the exact spelling only. Any request on the host whose path contains a semicolon or a percent-encoded octet goes to the protected route. Each path starts with /, is not /, has no trailing slash and lies under a Prefix entry of gateway.paths. No gateway.paths entry may equal or lie within a prefix, contain a semicolon or percent sign, or be a RegularExpression. An oidc.apiRoutes path must lie under a prefix. Mutually exclusive with publicPaths, skipAuth, gateway.rules, gateway.redirect, gateway.pathRewrite and tlsPassthrough. Prefixes plus the automatic callback, guard and logout rules share the 16-rule HTTPRoute limit, and each rendered match stays within 1024 characters.",
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -362,16 +362,8 @@
               "description": "Namespace containing the Envoy data-plane pods that connect to backends",
               "type": "string"
             },
-            "dnsOwner": {
-              "description": "Which routing mode external-dns publishes when ingress and gateway are both enabled (coexistence). The non-owning side gets the external-dns exclude annotation. Flip to gateway to move the DNS record from the nginx NLB to the Envoy gateway NLB with both paths still serving. Setting this at the service level marks coexistence intent (the gateway is not auto-disabled by an explicitly enabled ingress) and never enables routing by itself. Gateway hosts the ingress does not serve keep publishing during coexistence",
-              "type": "string",
-              "enum": [
-                "ingress",
-                "gateway"
-              ]
-            },
             "enabled": {
-              "description": "Enable Gateway API HTTPRoute (alternative to Ingress)",
+              "description": "Enable Gateway API HTTPRoute",
               "type": "boolean"
             },
             "gatewayName": {
@@ -391,7 +383,7 @@
               "type": "string"
             },
             "hsts": {
-              "description": "Strict-Transport-Security header always emitted on gateway HTTPRoutes (not disableable by design), matching the fleet-wide HSTS that nginx-ingress sets via its controller ConfigMap",
+              "description": "Strict-Transport-Security header always emitted on gateway HTTPRoutes (not disableable by design)",
               "type": "object",
               "properties": {
                 "value": {
@@ -405,17 +397,17 @@
               "type": "object",
               "properties": {
                 "enabled": {
-                  "description": "Render a redirect-only HTTPRoute on the Gateway's HTTP listener and pin this service's own routes to the HTTPS listener. Restores the behaviour of the nginx ssl-redirect annotation. Set false only for a host that must be reachable over plain HTTP, which means the application is served in cleartext",
+                  "description": "Render a redirect-only HTTPRoute on the Gateway's HTTP listener and pin this service's own routes to the HTTPS listener. Set false only for a host that must be reachable over plain HTTP, which means the application is served in cleartext",
                   "type": "boolean"
                 },
                 "statusCode": {
-                  "description": "Redirect status code. 308 preserves the request method and body, matching what the nginx ssl-redirect annotation returned. 301 and 302 let clients rewrite a POST into a GET",
+                  "description": "Redirect status code. 308 preserves the request method and body. 301 and 302 let clients rewrite a POST into a GET",
                   "type": "integer"
                 }
               }
             },
             "pathRewrite": {
-              "description": "Rewrite the request path by regex before it reaches the backend, the equivalent of the nginx rewrite-target annotation. Renders an Envoy Gateway HTTPRouteFilter and attaches it to every rule on this service's route, because the Gateway API URLRewrite filter can only replace a whole path or a prefix",
+              "description": "Rewrite the request path by regex before it reaches the backend. Renders an Envoy Gateway HTTPRouteFilter and attaches it to every rule on this service's route, because the Gateway API URLRewrite filter can only replace a whole path or a prefix",
               "type": "object",
               "properties": {
                 "pattern": {
@@ -423,7 +415,7 @@
                   "type": "string"
                 },
                 "substitution": {
-                  "description": "Replacement path, referencing capture groups from the pattern as \\1, \\2 and so on. The nginx rewrite-target $1 becomes \\1",
+                  "description": "Replacement path, referencing capture groups from the pattern as \\1, \\2 and so on.",
                   "type": "string"
                 }
               }
@@ -443,7 +435,7 @@
                     "type": "string"
                   },
                   "pathType": {
-                    "description": "HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path and is the equivalent of an nginx use-regex location. Anything else is treated as Prefix",
+                    "description": "HTTPRoute path match type, one of Prefix, Exact or RegularExpression. RegularExpression takes an RE2 pattern matched against the whole path. Anything else is treated as Prefix",
                     "type": "string"
                   },
                   "ruleName": {
@@ -498,7 +490,7 @@
               }
             },
             "requestBuffer": {
-              "description": "Cap the request body size via a BackendTrafficPolicy, the gateway equivalent of nginx proxy-body-size. Envoy buffers the whole body and answers 413 beyond the limit, so it is incompatible with streaming and protocol upgrades: do not enable it on a service carrying WebSocket, SSE or gRPC streaming, or on one whose nginx Ingress set proxy-request-buffering off, because requests hang instead of being forwarded. Leave it off where the app already enforces its own cap",
+              "description": "Cap the request body size via a BackendTrafficPolicy. Envoy buffers the whole body and answers 413 beyond the limit, so it is incompatible with streaming and protocol upgrades: do not enable it on a service carrying WebSocket, SSE or gRPC streaming, because requests hang instead of being forwarded. Leave it off where the app already enforces its own cap",
               "type": "object",
               "properties": {
                 "enabled": {
@@ -560,7 +552,7 @@
               "type": "string"
             },
             "sessionAffinity": {
-              "description": "Cookie-based sticky sessions via a BackendTrafficPolicy. Off by default (the ingress cookie-affinity default is not carried to the gateway)",
+              "description": "Cookie-based sticky sessions via a BackendTrafficPolicy. Off by default",
               "type": "object",
               "properties": {
                 "cookieName": {
@@ -578,7 +570,7 @@
               }
             },
             "skipAuth": {
-              "description": "Paths served without authentication, rendered as a separate -public HTTPRoute pointing at this service and excluded from external-dns. Per service, so two services sharing a policy keep their own public paths. Each path is a literal Gateway API path match, not a regex, and must start with a slash: regex syntax carried over from oidcProxy.skipAuth would be matched literally, match no request, and silently leave the endpoint authenticated. pathType defaults to PathPrefix, and Exact exposes a single path without its subtree, which is what an nginx Exact pathType exemption converts to. A path of / is rejected under PathPrefix because the public route would shadow the protected one for every request, but is allowed under Exact, where it exposes only the root. Because the -public route carries no SecurityPolicy, it strips exactly the identity headers the resolved policy injects on the protected route, so a client cannot forge them on an unauthenticated route. An oidc policy injects and therefore strips the oauth2-proxy set (X-Forwarded-Email, X-Forwarded-User, X-Forwarded-Preferred-Username, X-Forwarded-Groups, X-Auth-Request-Email, X-Auth-Request-User, X-Auth-Request-Preferred-Username, X-Auth-Request-Groups, X-ID-Token, X-Forwarded-Access-Token, X-Auth-Request-Access-Token) plus any header its forwardIDToken writes, plus Authorization when it sets oidc.forwardAccessToken, plus any JWT claimToHeaders target. A jwt-only policy with no oidc block injects only its claimToHeaders targets, so only those are stripped and the fixed oauth2-proxy set is not. basicAuth, cors and ipAllowList inject no identity headers, so nothing is stripped and no RequestHeaderModifier is added, matching the protected route which does not strip them either. securityPolicy none renders no separate -public route, so nothing is stripped there. A skipAuth endpoint that does its own bearer auth should set gateway.skipAuthPreserveAuthorization true to keep Authorization. A jwt provider's extractFrom source header is not among these strips, so a public endpoint behind a jwt policy must validate it rather than trust its contents",
+              "description": "Paths served without authentication, rendered as a separate -public HTTPRoute pointing at this service and excluded from external-dns. Per service, so two services sharing a policy keep their own public paths. Each path is a literal Gateway API path match, not a regex, and must start with a slash: a regex would be matched literally, match no request, and silently leave the endpoint authenticated. pathType defaults to PathPrefix, and Exact exposes a single path without its subtree. A path of / is rejected under PathPrefix because the public route would shadow the protected one for every request, but is allowed under Exact, where it exposes only the root. Because the -public route carries no SecurityPolicy, it strips exactly the identity headers the resolved policy injects on the protected route, so a client cannot forge them on an unauthenticated route. An oidc policy injects and therefore strips the oauth2-proxy set (X-Forwarded-Email, X-Forwarded-User, X-Forwarded-Preferred-Username, X-Forwarded-Groups, X-Auth-Request-Email, X-Auth-Request-User, X-Auth-Request-Preferred-Username, X-Auth-Request-Groups, X-ID-Token, X-Forwarded-Access-Token, X-Auth-Request-Access-Token) plus any header its forwardIDToken writes, plus Authorization when it sets oidc.forwardAccessToken, plus any JWT claimToHeaders target. A jwt-only policy with no oidc block injects only its claimToHeaders targets, so only those are stripped and the fixed oauth2-proxy set is not. basicAuth, cors and ipAllowList inject no identity headers, so nothing is stripped and no RequestHeaderModifier is added, matching the protected route which does not strip them either. securityPolicy none renders no separate -public route, so nothing is stripped there. A skipAuth endpoint that does its own bearer auth should set gateway.skipAuthPreserveAuthorization true to keep Authorization. A jwt provider's extractFrom source header is not among these strips, so a public endpoint behind a jwt policy must validate it rather than trust its contents",
               "type": "array",
               "items": {
                 "type": "object",
@@ -604,7 +596,7 @@
               "type": "boolean"
             },
             "timeouts": {
-              "description": "HTTPRoute timeouts. request maps to nginx proxy-read and send-timeout. connect (optional) renders a BackendTrafficPolicy",
+              "description": "HTTPRoute timeouts. request is the route-level timeout. connect (optional) renders a BackendTrafficPolicy",
               "type": "object",
               "properties": {
                 "backendRequest": {
@@ -776,70 +768,6 @@
             }
           }
         },
-        "ingress": {
-          "description": "Ingress configuration",
-          "type": "object",
-          "properties": {
-            "annotations": {
-              "type": "object",
-              "properties": {
-                "external-dns.alpha.kubernetes.io/ttl": {
-                  "type": "string"
-                },
-                "nginx.ingress.kubernetes.io/proxy-connect-timeout": {
-                  "type": "string"
-                },
-                "nginx.ingress.kubernetes.io/proxy-read-timeout": {
-                  "type": "string"
-                },
-                "nginx.ingress.kubernetes.io/proxy-send-timeout": {
-                  "type": "string"
-                }
-              }
-            },
-            "className": {
-              "description": "Ingress class name",
-              "type": "string"
-            },
-            "enabled": {
-              "description": "Enable ingress",
-              "type": "boolean"
-            },
-            "host": {
-              "description": "Ingress host",
-              "type": "string"
-            },
-            "oidcProtected": {
-              "description": "Enable OIDC protection (route to oauth2-proxy when using Ingress)",
-              "type": "boolean"
-            },
-            "paths": {
-              "description": "List of ingress paths",
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "path": {
-                    "description": "Ingress path",
-                    "type": "string"
-                  },
-                  "pathType": {
-                    "description": "Ingress path type",
-                    "type": "string"
-                  }
-                }
-              }
-            },
-            "rules": {
-              "description": "List of ingress rules",
-              "type": "array"
-            },
-            "tls": {
-              "description": "List of ingress TLS configurations",
-              "type": "array"
-            }
-          }
-        },
         "initContainers": {
           "description": "List of init containers",
           "type": "array"
@@ -942,119 +870,6 @@
             "kubernetes.io/arch": {
               "description": "Node selector for architecture",
               "type": "string"
-            }
-          }
-        },
-        "oidcProxy": {
-          "type": "object",
-          "properties": {
-            "additionalHeaders": {
-              "description": "Additional headers to add",
-              "type": "array"
-            },
-            "additionalSecrets": {
-              "description": "Additional secrets to mount",
-              "type": "array"
-            },
-            "annotations": {
-              "description": "Annotations to add to the OIDC proxy",
-              "type": "object"
-            },
-            "cookieRefresh": {
-              "description": "Refresh tokens and cookies after this period",
-              "type": "string"
-            },
-            "enabled": {
-              "description": "Enable OIDC proxy",
-              "type": "boolean"
-            },
-            "extraArgs": {
-              "description": "Extra arguments to pass to the OIDC proxy",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "image": {
-              "type": "object",
-              "properties": {
-                "repository": {
-                  "description": "Image repository",
-                  "type": "string"
-                },
-                "tag": {
-                  "description": "Image tag",
-                  "type": "string"
-                }
-              }
-            },
-            "replicaCount": {
-              "description": "Number of replicas",
-              "type": "integer"
-            },
-            "resources": {
-              "type": "object",
-              "properties": {
-                "limits": {
-                  "type": "object",
-                  "properties": {
-                    "cpu": {
-                      "description": "CPU limit",
-                      "oneOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "number"
-                        }
-                      ]
-                    },
-                    "memory": {
-                      "description": "Memory limit",
-                      "type": "string"
-                    }
-                  }
-                },
-                "requests": {
-                  "type": "object",
-                  "properties": {
-                    "cpu": {
-                      "description": "CPU request",
-                      "oneOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "number"
-                        }
-                      ]
-                    },
-                    "memory": {
-                      "description": "Memory request",
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            },
-            "skipAuth": {
-              "description": "Paths served without authentication. A path starting with a slash is anchored to the start of the request URI before being passed to oauth2-proxy, because oauth2-proxy matches these as unanchored regexes against the URI including its query string, so an unanchored /api/health would also match GET /other?x=/api/health and skip auth on a protected path. A value not starting with a slash is passed through verbatim and you own anchoring it",
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "method": {
-                    "type": "string"
-                  },
-                  "path": {
-                    "type": "string"
-                  }
-                }
-              }
-            },
-            "volumeMounts": {
-              "description": "Volume mounts for the OIDC proxy",
-              "type": "array"
             }
           }
         },
@@ -1361,7 +1176,7 @@
                     "type": "string"
                   },
                   "secretName": {
-                    "description": "Opaque Secret with a .htpasswd key, note nginx uses auth instead",
+                    "description": "Opaque Secret with a .htpasswd key",
                     "type": "string"
                   }
                 },

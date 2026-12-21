@@ -6,8 +6,6 @@ tests:
   - it: should not create a ListenerSet when vanity is disabled
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -20,8 +18,6 @@ tests:
   - it: should not create a ListenerSet when the gateway is disabled
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: false
           vanity:
@@ -35,8 +31,6 @@ tests:
   - it: should render a ListenerSet attaching to the shared Gateway with a shim-issued cert
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: tools.czi.team
@@ -88,8 +82,6 @@ tests:
   - it: should use the hostname override (wildcard) when set
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: app.rnaquarium.org
@@ -112,8 +104,6 @@ tests:
   - it: should render a per-rule ListenerSet when a rule has vanity enabled
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: primary.dev.czi.team

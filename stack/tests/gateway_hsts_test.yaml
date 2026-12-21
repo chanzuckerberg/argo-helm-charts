@@ -6,8 +6,6 @@ tests:
   - it: should emit Strict-Transport-Security by default on gateway routes
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -35,8 +33,6 @@ tests:
   - it: should emit a custom hsts value
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -60,8 +56,6 @@ tests:
   - it: should let a user Strict-Transport-Security entry take precedence without duplication
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -89,8 +83,6 @@ tests:
   - it: should append HSTS after user responseHeaders entries
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com
@@ -122,8 +114,6 @@ tests:
   - it: should recognize a lowercase user strict-transport-security entry
     set:
       global:
-        ingress:
-          enabled: false
         gateway:
           enabled: true
           host: api.example.com

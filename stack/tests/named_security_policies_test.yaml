@@ -6,7 +6,6 @@ tests:
   - it: should render no policy when a service names none
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: www.example.com}
       services:
         public-site:
@@ -18,7 +17,6 @@ tests:
   - it: should render no policy for an explicit none
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: www.example.com}
       services:
         public-site:
@@ -31,7 +29,6 @@ tests:
   - it: should protect a single service with the built-in default and no config
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         app:
@@ -53,7 +50,6 @@ tests:
   - it: should put two services on one policy so they share a session
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -76,7 +72,6 @@ tests:
   - it: should derive cookie names from policy and host, not service
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -95,7 +90,6 @@ tests:
   - it: should render two policies for two providers on one hostname
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
         securityPolicies:
           admin-okta:
@@ -117,7 +111,6 @@ tests:
   - it: should fail when a service names a policy that is not declared
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         app:
@@ -130,7 +123,6 @@ tests:
   - it: should give each host its own policy object when one policy spans two hosts
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -156,7 +148,6 @@ tests:
   - it: should apply the built-in oidc defaults to any declared policy, not just the default one
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
         securityPolicies:
           admin-okta:
@@ -176,7 +167,6 @@ tests:
   - it: should fail when the derived callback is covered by no member path
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         onlyexact:
@@ -190,7 +180,6 @@ tests:
   - it: should not let an Exact-only member drag the group callback to the host root
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         webapp:
@@ -208,7 +197,6 @@ tests:
   - it: should share one policy and one cookie name across services on a rules host
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -235,7 +223,6 @@ tests:
   - it: should carry annotations from every member of a shared policy
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
       services:
         frontend:
@@ -255,7 +242,6 @@ tests:
   - it: should reject a policy name that is not a valid object-name component
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
         securityPolicies:
           Admin_Okta:
@@ -270,7 +256,6 @@ tests:
   - it: should reject an unknown key in a policy body
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
         securityPolicies:
           mypol:
@@ -285,7 +270,6 @@ tests:
   - it: should reject a policy that enforces nothing
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
         securityPolicies:
           mypol:
@@ -300,7 +284,6 @@ tests:
   - it: should reject a leftover global oidcProxyGateway even with no services
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: app.example.com}
         oidcProxyGateway: {cookieDomain: example.com}
       services: {}
@@ -311,7 +294,6 @@ tests:
   - it: should forward the ID token by default with no configuration
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: www.example.com}
       services:
         web:
@@ -326,7 +308,6 @@ tests:
   - it: should inherit the ID token default on a custom oidc policy
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: www.example.com}
         securityPolicies:
           app-oidc:
@@ -345,7 +326,6 @@ tests:
   - it: should allow opting out of ID token forwarding
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: www.example.com}
         securityPolicies:
           app-oidc:
@@ -364,7 +344,6 @@ tests:
   - it: should honour a custom ID token header
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: www.example.com}
         securityPolicies:
           app-oidc:
@@ -384,7 +363,6 @@ tests:
   - it: should not forward an ID token on a jwt-only policy
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: www.example.com}
         securityPolicies:
           jwtonly:
@@ -404,7 +382,6 @@ tests:
   - it: should combine forwardIDToken with forwardAccessToken
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: www.example.com}
         securityPolicies:
           app-oidc:
@@ -426,7 +403,6 @@ tests:
   - it: should take a plaintext client id while only the secret is projected
     set:
       global:
-        ingress: {enabled: false}
         gateway: {enabled: true, host: www.example.com}
         appSecrets:
           envSecret:

@@ -8,8 +8,6 @@ tests:
   template: gateway-securitypolicy-shared.yaml
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -36,8 +34,6 @@ tests:
   template: gateway-securitypolicy.yaml
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -76,8 +72,6 @@ tests:
   template: gateway-securitypolicy.yaml
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com

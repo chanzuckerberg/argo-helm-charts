@@ -6,8 +6,6 @@ tests:
 - it: should strip only a jwt-only policy's claimToHeaders targets on the skipAuth public route
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -49,8 +47,6 @@ tests:
 - it: should strip nothing on the public route for a basicAuth policy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -80,8 +76,6 @@ tests:
 - it: should strip nothing on the public route for a cors-only policy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -111,8 +105,6 @@ tests:
 - it: should strip nothing on the public route for an ipAllowList-only policy
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -140,8 +132,6 @@ tests:
 - it: should strip nothing on the public route for a jwt policy without claimToHeaders
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -173,8 +163,6 @@ tests:
 - it: should let a basicAuth service set a fixed oauth2-proxy header without a render failure
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -205,8 +193,6 @@ tests:
 - it: should fail with the already-fill-the-limit message when 16 jwt claim headers plus an operator remove exceed the cap
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
@@ -249,8 +235,6 @@ tests:
 - it: should not strip anything on a policy-less skipAuth service
   set:
     global:
-      ingress:
-        enabled: false
       gateway:
         enabled: true
         host: app.example.com
