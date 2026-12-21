@@ -136,15 +136,18 @@ tests:
           path: spec.json
           pattern: '"refresh":\s*""'
 
-  - it: should use nginx metrics for an ingress-only service
+  - it: should render no routing panels for an ingress-only service
     documentIndex: 0
     asserts:
-      - matchRegex:
+      - notMatchRegex:
           path: spec.json
-          pattern: 'nginx_ingress_controller_requests'
+          pattern: 'nginx_ingress_controller'
       - notMatchRegex:
           path: spec.json
           pattern: 'envoy_cluster_upstream_rq'
+      - notMatchRegex:
+          path: spec.json
+          pattern: '"title":\s*"Success %"'
 
   - it: should use envoy metrics instead of nginx for a gateway-routed service
     set:
@@ -188,7 +191,7 @@ tests:
           path: spec.json
           pattern: 'envoy_cluster_upstream_rq_time_count.*?\\n/ 1000'
 
-  - it: should emit both nginx and envoy targets while coexisting
+  - it: should emit only envoy targets while coexisting
     set:
       services:
         service1:
@@ -198,9 +201,9 @@ tests:
             enabled: true
     documentIndex: 0
     asserts:
-      - matchRegex:
+      - notMatchRegex:
           path: spec.json
-          pattern: 'nginx_ingress_controller_requests'
+          pattern: 'nginx_ingress_controller'
       - matchRegex:
           path: spec.json
           pattern: 'envoy_cluster_upstream_rq_xx'
