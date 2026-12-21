@@ -73,13 +73,16 @@ tests:
           path: spec.jsonPatches[0].operation.value.typed_config.provider.name
           value: envoy.geoip_providers.maxmind
 
-  - it: should set correct database path in GeoIP filter
+  - it: should set the City and Country database paths in the GeoIP filter
     set:
       geoip.enabled: true
     documentIndex: 0
     asserts:
       - equal:
           path: spec.jsonPatches[0].operation.value.typed_config.provider.typed_config.city_db_path
+          value: /etc/envoy/geoip/GeoIP2-City.mmdb
+      - equal:
+          path: spec.jsonPatches[0].operation.value.typed_config.provider.typed_config.country_db_path
           value: /etc/envoy/geoip/GeoLite2-Country.mmdb
 
   - it: should configure all three geo headers
@@ -150,13 +153,3 @@ tests:
       - equal:
           path: spec.lua[0].valueRef.group
           value: ""
-
-  - it: should point city_db_path at a configured geoip.databaseFile
-    set:
-      geoip.enabled: true
-      geoip.databaseFile: GeoIP2-City.mmdb
-    documentIndex: 0
-    asserts:
-      - equal:
-          path: spec.jsonPatches[0].operation.value.typed_config.provider.typed_config.city_db_path
-          value: /etc/envoy/geoip/GeoIP2-City.mmdb

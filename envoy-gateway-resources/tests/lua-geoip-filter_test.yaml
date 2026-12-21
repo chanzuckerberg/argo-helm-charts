@@ -142,10 +142,9 @@ tests:
           path: data["geoip-filter.lua"]
           pattern: '"<p class=\\"x\\">a\\\\b</p>\\nnext"'
 
-  - it: should block configured subdivisions when geoip.blockedRegions is set with a City database
+  - it: should block configured subdivisions when geoip.blockedRegions is set
     set:
       geoip.enabled: true
-      geoip.databaseFile: GeoIP2-City.mmdb
       geoip.blockedRegions:
         UA: ["43", "14"]
     asserts:
@@ -165,7 +164,6 @@ tests:
   - it: should fail when a geoip.blockedRegions value is not a list
     set:
       geoip.enabled: true
-      geoip.databaseFile: GeoIP2-City.mmdb
       geoip.blockedRegions:
         UA: 43
     asserts:
@@ -175,7 +173,6 @@ tests:
   - it: should fail when a geoip.blockedRegions key is not an uppercase country code
     set:
       geoip.enabled: true
-      geoip.databaseFile: GeoIP2-City.mmdb
       geoip.blockedRegions:
         ua: ["43"]
     asserts:
@@ -185,28 +182,8 @@ tests:
   - it: should fail when a region code is not a quoted string
     set:
       geoip.enabled: true
-      geoip.databaseFile: GeoIP2-City.mmdb
       geoip.blockedRegions:
         UA: [5]
     asserts:
       - failedTemplate:
           errorPattern: 'region codes must be quoted strings'
-
-  - it: should fail when geoip.blockedRegions is set with a Country database
-    set:
-      geoip.enabled: true
-      geoip.blockedRegions:
-        UA: ["43"]
-    asserts:
-      - failedTemplate:
-          errorPattern: 'geoip.blockedRegions needs a City database'
-
-  - it: should fail when geoip.blockedRegions is set with a lowercase country database name
-    set:
-      geoip.enabled: true
-      geoip.databaseFile: dbip-country-lite.mmdb
-      geoip.blockedRegions:
-        UA: ["43"]
-    asserts:
-      - failedTemplate:
-          errorPattern: 'geoip.blockedRegions needs a City database'

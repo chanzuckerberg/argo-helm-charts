@@ -225,13 +225,29 @@ tests:
           path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[1]
           value: -c
 
-  - it: should download from correct S3 path
+  - it: should download both GeoIP databases from the correct S3 paths
     set:
       geoip.enabled: true
     asserts:
       - matchRegex:
           path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[2]
           pattern: 's3://argus-maxminddb/GeoLite2-Country.mmdb'
+      - matchRegex:
+          path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[2]
+          pattern: 's3://argus-maxminddb/GeoIP2-City.mmdb'
+
+  - it: should use configured GeoIP database S3 paths
+    set:
+      geoip.enabled: true
+      geoip.countryDatabaseS3Uri: s3://custom-bucket/country.mmdb
+      geoip.cityDatabaseS3Uri: s3://custom-bucket/city.mmdb
+    asserts:
+      - matchRegex:
+          path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[2]
+          pattern: 's3://custom-bucket/country.mmdb'
+      - matchRegex:
+          path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[2]
+          pattern: 's3://custom-bucket/city.mmdb'
 
   - it: should create directory in init container
     set:
@@ -325,23 +341,3 @@ tests:
       - equal:
           path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.containers[0].volumeMounts[0].mountPath
           value: /etc/envoy/geoip
-
-  - it: should download and load a configured geoip.databaseFile
-    set:
-      geoip.enabled: true
-      geoip.databaseFile: GeoIP2-City.mmdb
-    asserts:
-      - matchRegex:
-          path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[2]
-          pattern: 's3://argus-maxminddb/GeoIP2-City\.mmdb /etc/envoy/geoip/GeoIP2-City\.mmdb'
-      - matchRegex:
-          path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[2]
-          pattern: '\|\| \{\n.*\n\s+aws s3 cp s3://argus-maxminddb/GeoLite2-Country\.mmdb /etc/envoy/geoip/GeoIP2-City\.mmdb'
-
-  - it: should not add a download fallback for the default geoip.databaseFile
-    set:
-      geoip.enabled: true
-    asserts:
-      - notMatchRegex:
-          path: spec.provider.kubernetes.envoyDeployment.patch.value.spec.template.spec.initContainers[0].command[2]
-          pattern: '\|\|'
