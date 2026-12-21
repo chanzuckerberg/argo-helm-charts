@@ -39,8 +39,8 @@ autoscaling:
 
 geoip:
   enabled: true
-  # MaxMind database file in s3://argus-maxminddb. blockedRegions needs a City database.
-  databaseFile: "GeoLite2-Country.mmdb" # @schema pattern: ^[A-Za-z0-9._-]+\.mmdb$
+  countryDatabaseS3Uri: "s3://argus-maxminddb/GeoLite2-Country.mmdb"
+  cityDatabaseS3Uri: "s3://argus-maxminddb/GeoIP2-City.mmdb"
   # Status, content type and body returned to a blocked visitor.
   response:
     status: 451 # @schema minimum: 400; maximum: 599
