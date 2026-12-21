@@ -2,11 +2,11 @@
 
 **Title:** loki-monitoring
 
-|                           |             |
-| ------------------------- | ----------- |
-| **Type**                  | `object`    |
-| **Required**              | No          |
-| **Additional properties** | Not allowed |
+|                           |                  |
+| ------------------------- | ---------------- |
+| **Type**                  | `object`         |
+| **Required**              | No               |
+| **Additional properties** | Any type allowed |
 
 | Property                                     | Pattern | Type    | Deprecated | Definition | Title/Description                 |
 | -------------------------------------------- | ------- | ------- | ---------- | ---------- | --------------------------------- |
@@ -20,11 +20,11 @@
 
 ## <a name="alertRuleGroup"></a>1. Property `loki-monitoring > alertRuleGroup`
 
-|                           |             |
-| ------------------------- | ----------- |
-| **Type**                  | `object`    |
-| **Required**              | No          |
-| **Additional properties** | Not allowed |
+|                           |                  |
+| ------------------------- | ---------------- |
+| **Type**                  | `object`         |
+| **Required**              | No               |
+| **Additional properties** | Any type allowed |
 
 | Property                              | Pattern | Type    | Deprecated | Definition | Title/Description                                |
 | ------------------------------------- | ------- | ------- | ---------- | ---------- | ------------------------------------------------ |
@@ -61,11 +61,11 @@
 
 ## <a name="contactPoint"></a>2. Property `loki-monitoring > contactPoint`
 
-|                           |             |
-| ------------------------- | ----------- |
-| **Type**                  | `object`    |
-| **Required**              | No          |
-| **Additional properties** | Not allowed |
+|                           |                  |
+| ------------------------- | ---------------- |
+| **Type**                  | `object`         |
+| **Required**              | No               |
+| **Additional properties** | Any type allowed |
 
 | Property                            | Pattern | Type    | Deprecated | Definition | Title/Description                             |
 | ----------------------------------- | ------- | ------- | ---------- | ---------- | --------------------------------------------- |
@@ -93,11 +93,11 @@
 
 ### <a name="contactPoint_slack"></a>2.3. Property `loki-monitoring > contactPoint > slack`
 
-|                           |             |
-| ------------------------- | ----------- |
-| **Type**                  | `object`    |
-| **Required**              | No          |
-| **Additional properties** | Not allowed |
+|                           |                  |
+| ------------------------- | ---------------- |
+| **Type**                  | `object`         |
+| **Required**              | No               |
+| **Additional properties** | Any type allowed |
 
 | Property                                        | Pattern | Type   | Deprecated | Definition | Title/Description                                    |
 | ----------------------------------------------- | ------- | ------ | ---------- | ---------- | ---------------------------------------------------- |
@@ -133,11 +133,11 @@
 
 ## <a name="folder"></a>4. Property `loki-monitoring > folder`
 
-|                           |             |
-| ------------------------- | ----------- |
-| **Type**                  | `object`    |
-| **Required**              | No          |
-| **Additional properties** | Not allowed |
+|                           |                  |
+| ------------------------- | ---------------- |
+| **Type**                  | `object`         |
+| **Required**              | No               |
+| **Additional properties** | Any type allowed |
 
 | Property                  | Pattern | Type   | Deprecated | Definition | Title/Description                         |
 | ------------------------- | ------- | ------ | ---------- | ---------- | ----------------------------------------- |
@@ -164,11 +164,11 @@
 
 ## <a name="grafana"></a>5. Property `loki-monitoring > grafana`
 
-|                           |             |
-| ------------------------- | ----------- |
-| **Type**                  | `object`    |
-| **Required**              | No          |
-| **Additional properties** | Not allowed |
+|                           |                  |
+| ------------------------- | ---------------- |
+| **Type**                  | `object`         |
+| **Required**              | No               |
+| **Additional properties** | Any type allowed |
 
 | Property                 | Pattern | Type   | Deprecated | Definition | Title/Description                                         |
 | ------------------------ | ------- | ------ | ---------- | ---------- | --------------------------------------------------------- |
@@ -185,11 +185,11 @@
 
 ## <a name="loki"></a>6. Property `loki-monitoring > loki`
 
-|                           |             |
-| ------------------------- | ----------- |
-| **Type**                  | `object`    |
-| **Required**              | No          |
-| **Additional properties** | Not allowed |
+|                           |                  |
+| ------------------------- | ---------------- |
+| **Type**                  | `object`         |
+| **Required**              | No               |
+| **Additional properties** | Any type allowed |
 
 | Property                                  | Pattern | Type   | Deprecated | Definition | Title/Description                                            |
 | ----------------------------------------- | ------- | ------ | ---------- | ---------- | ------------------------------------------------------------ |
@@ -236,11 +236,11 @@
 
 ## <a name="notificationPolicy"></a>7. Property `loki-monitoring > notificationPolicy`
 
-|                           |             |
-| ------------------------- | ----------- |
-| **Type**                  | `object`    |
-| **Required**              | No          |
-| **Additional properties** | Not allowed |
+|                           |                  |
+| ------------------------- | ---------------- |
+| **Type**                  | `object`         |
+| **Required**              | No               |
+| **Additional properties** | Any type allowed |
 
 | Property                                  | Pattern | Type    | Deprecated | Definition | Title/Description                                   |
 | ----------------------------------------- | ------- | ------- | ---------- | ---------- | --------------------------------------------------- |

@@ -19,8 +19,7 @@
           "description": "Title of the alert rule group.",
           "type": "string"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "contactPoint": {
       "type": "object",
@@ -44,11 +43,9 @@
               "description": "Name of the secret containing the Slack webhook URL.",
               "type": "string"
             }
-          },
-          "additionalProperties": false
+          }
         }
-      },
-      "additionalProperties": false
+      }
     },
     "enabled": {
       "description": "Enable the loki-monitoring chart.",
@@ -65,8 +62,7 @@
           "description": "Grafana folder title for Loki dashboards.",
           "type": "string"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "grafana": {
       "type": "object",
@@ -75,8 +71,7 @@
           "description": "Grafana instance label used by GrafanaDashboard selector.",
           "type": "string"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "loki": {
       "type": "object",
@@ -97,8 +92,7 @@
           "description": "Grafana dashboard UID.",
           "type": "string"
         }
-      },
-      "additionalProperties": false
+      }
     },
     "notificationPolicy": {
       "type": "object",
@@ -111,9 +105,7 @@
           "description": "Name of the notification policy.",
           "type": "string"
         }
-      },
-      "additionalProperties": false
+      }
     }
-  },
-  "additionalProperties": false
+  }
 }
