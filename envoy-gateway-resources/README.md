@@ -174,13 +174,14 @@
 | **Required**              | No               |
 | **Additional properties** | Any type allowed |
 
-| Property                                       | Pattern | Type            | Deprecated | Definition | Title/Description |
-| ---------------------------------------------- | ------- | --------------- | ---------- | ---------- | ----------------- |
-| - [blockedCountries](#geoip_blockedCountries ) | No      | array of string | No         | -          | -                 |
-| - [blockedRegions](#geoip_blockedRegions )     | No      | object          | No         | -          | -                 |
-| - [databaseFile](#geoip_databaseFile )         | No      | string          | No         | -          | -                 |
-| - [enabled](#geoip_enabled )                   | No      | boolean         | No         | -          | -                 |
-| - [response](#geoip_response )                 | No      | object          | No         | -          | -                 |
+| Property                                               | Pattern | Type            | Deprecated | Definition | Title/Description |
+| ------------------------------------------------------ | ------- | --------------- | ---------- | ---------- | ----------------- |
+| - [blockedCountries](#geoip_blockedCountries )         | No      | array of string | No         | -          | -                 |
+| - [blockedRegions](#geoip_blockedRegions )             | No      | object          | No         | -          | -                 |
+| - [cityDatabaseS3Uri](#geoip_cityDatabaseS3Uri )       | No      | string          | No         | -          | -                 |
+| - [countryDatabaseS3Uri](#geoip_countryDatabaseS3Uri ) | No      | string          | No         | -          | -                 |
+| - [enabled](#geoip_enabled )                           | No      | boolean         | No         | -          | -                 |
+| - [response](#geoip_response )                         | No      | object          | No         | -          | -                 |
 
 ### <a name="geoip_blockedCountries"></a>9.1. Property `envoy-gateway-resources > geoip > blockedCountries`
 
@@ -220,25 +221,36 @@
 | ------------------------------------------------- | ------- | ------ | ---------- | ---------- | ----------------- |
 | - [](#geoip_blockedRegions_additionalProperties ) | No      | object | No         | -          | -                 |
 
-### <a name="geoip_databaseFile"></a>9.3. Property `envoy-gateway-resources > geoip > databaseFile`
+### <a name="geoip_cityDatabaseS3Uri"></a>9.3. Property `envoy-gateway-resources > geoip > cityDatabaseS3Uri`
 
 |              |          |
 | ------------ | -------- |
 | **Type**     | `string` |
 | **Required** | No       |
 
-| Restrictions                      |                                                                                                       |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **Must match regular expression** | ```^[A-Za-z0-9._-]+\.mmdb$``` [Test](https://regex101.com/?regex=%5E%5BA-Za-z0-9._-%5D%2B%5C.mmdb%24) |
+| Restrictions                      |                                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Must match regular expression** | ```^s3://[A-Za-z0-9._/-]+\.mmdb$``` [Test](https://regex101.com/?regex=%5Es3%3A%2F%2F%5BA-Za-z0-9._%2F-%5D%2B%5C.mmdb%24) |
 
-### <a name="geoip_enabled"></a>9.4. Property `envoy-gateway-resources > geoip > enabled`
+### <a name="geoip_countryDatabaseS3Uri"></a>9.4. Property `envoy-gateway-resources > geoip > countryDatabaseS3Uri`
+
+|              |          |
+| ------------ | -------- |
+| **Type**     | `string` |
+| **Required** | No       |
+
+| Restrictions                      |                                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Must match regular expression** | ```^s3://[A-Za-z0-9._/-]+\.mmdb$``` [Test](https://regex101.com/?regex=%5Es3%3A%2F%2F%5BA-Za-z0-9._%2F-%5D%2B%5C.mmdb%24) |
+
+### <a name="geoip_enabled"></a>9.5. Property `envoy-gateway-resources > geoip > enabled`
 
 |              |           |
 | ------------ | --------- |
 | **Type**     | `boolean` |
 | **Required** | No        |
 
-### <a name="geoip_response"></a>9.5. Property `envoy-gateway-resources > geoip > response`
+### <a name="geoip_response"></a>9.6. Property `envoy-gateway-resources > geoip > response`
 
 |                           |                  |
 | ------------------------- | ---------------- |
@@ -252,21 +264,21 @@
 | - [contentType](#geoip_response_contentType ) | No      | string  | No         | -          | -                 |
 | - [status](#geoip_response_status )           | No      | integer | No         | -          | -                 |
 
-#### <a name="geoip_response_body"></a>9.5.1. Property `envoy-gateway-resources > geoip > response > body`
+#### <a name="geoip_response_body"></a>9.6.1. Property `envoy-gateway-resources > geoip > response > body`
 
 |              |          |
 | ------------ | -------- |
 | **Type**     | `string` |
 | **Required** | No       |
 
-#### <a name="geoip_response_contentType"></a>9.5.2. Property `envoy-gateway-resources > geoip > response > contentType`
+#### <a name="geoip_response_contentType"></a>9.6.2. Property `envoy-gateway-resources > geoip > response > contentType`
 
 |              |          |
 | ------------ | -------- |
 | **Type**     | `string` |
 | **Required** | No       |
 
-#### <a name="geoip_response_status"></a>9.5.3. Property `envoy-gateway-resources > geoip > response > status`
+#### <a name="geoip_response_status"></a>9.6.3. Property `envoy-gateway-resources > geoip > response > status`
 
 |              |           |
 | ------------ | --------- |

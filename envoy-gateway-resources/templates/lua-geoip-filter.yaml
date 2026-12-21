@@ -2,9 +2,6 @@
 "{{ . | toString | replace "\\" "\\\\" | replace "\"" "\\\"" | replace "\n" "\\n" | replace "\r" "\\r" }}"
 {{- end -}}
 {{- if .Values.geoip.enabled }}
-{{- if and .Values.geoip.blockedRegions (contains "country" (lower .Values.geoip.databaseFile)) }}
-{{- fail "geoip.blockedRegions needs a City database in geoip.databaseFile: a Country database has no subdivisions, so region rules would never match" }}
-{{- end }}
 {{- range $country, $regions := .Values.geoip.blockedRegions }}
 {{- if not (and (regexMatch "^[A-Z]{2}$" $country) (kindIs "slice" $regions)) }}
 {{- fail (printf "geoip.blockedRegions.%s: keys must be uppercase country codes mapping to a list of region codes" $country) }}

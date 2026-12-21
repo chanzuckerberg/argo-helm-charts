@@ -71,9 +71,13 @@
           "type": "object",
           "additionalProperties": true
         },
-        "databaseFile": {
+        "cityDatabaseS3Uri": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9._-]+\\.mmdb$"
+          "pattern": "^s3://[A-Za-z0-9._/-]+\\.mmdb$"
+        },
+        "countryDatabaseS3Uri": {
+          "type": "string",
+          "pattern": "^s3://[A-Za-z0-9._/-]+\\.mmdb$"
         },
         "enabled": {
           "type": "boolean"
